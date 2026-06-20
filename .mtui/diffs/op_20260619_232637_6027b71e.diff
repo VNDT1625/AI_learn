@@ -1,0 +1,9 @@
+@@ -2,7 +2,7 @@
+ 
+ import { useState } from "react";
+ import Link from "next/link";
+-import { ArrowLeft, BookOpen, ShieldCheck, Sparkle } from "@phosphor-icons/react";
++import { ArrowLeft, BookOpen, GameController, ShieldCheck, Sparkle } from "@phosphor-icons/react";
+ import { GameIcon } from "@/components/GameIcon";
+ import { GameRunner } from "@/components/GameRunner";
+ import { CharacterLessonMode } from "@/components/CharacterLessonMode";

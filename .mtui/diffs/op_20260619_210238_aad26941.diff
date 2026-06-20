@@ -1,0 +1,9 @@
+@@ -117,7 +117,7 @@
+             Nguồn nội dung
+           </div>
+           <p className="font-semibold text-slate-700">
+-            {scene.source === "gemini" ? "Gemini đã phân tích ảnh địa điểm." : "Đang dùng bài học fallback an toàn."}
++            {sourceLabel(scene.source)}
+           </p>
+         </div>
+       </div>

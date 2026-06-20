@@ -1,0 +1,64 @@
+@@ -210,6 +210,63 @@
+     }
+ });
+ 
++// GET /api/progress/children/default - Guardian/admin default child profile.
++// The current schema does not model parent-child relationships yet, so this returns
++// the first PLAYER profile with progress data and falls back to the first PLAYER.
++router.get('/children/default', authenticateToken, async (req: Request, res: Response) => {
++    try {
++        const user = getUser(req);
++
++        if (!['ADMIN', 'GUARDIAN'].includes(user.role)) {
++            return res.status(403).json({
++                error: {
++                    code: 'AUTHORIZATION_ERROR',
++                    message: 'Bạn không có quyền xem tiến độ của trẻ khác',
++                },
++            });
++        }
++
++        const childWithProgress = await prisma.user.findFirst({
++            where: {
++                role: 'PLAYER',
++                user_progress: { some: {} },
++            },
++            orderBy: { created_at: 'asc' },
++            select: { id: true, name: true, email: true, role: true },
++        });
++
++        const child = childWithProgress ?? await prisma.user.findFirst({
++            where: { role: 'PLAYER' },
++            orderBy: { created_at: 'asc' },
++            select: { id: true, name: true, email: true, role: true },
++        });
++
++        if (!child) {
++            return res.status(404).json({
++                error: {
++                    code: 'NOT_FOUND',
++                    message: 'Chưa có hồ sơ trẻ để hiển thị tiến độ',
++                },
++            });
++        }
++
++        const [progress, summary] = await Promise.all([
++            buildProgressList(child.id),
++            buildProgressSummary(child.id),
++        ]);
++
++        return res.json({ child, progress, summary });
++    } catch (error) {
++        console.error('Get default child progress error:', error);
++        return res.status(500).json({
++            error: {
++                code: 'INTERNAL_ERROR',
++                message: 'Đã xảy ra lỗi khi lấy tiến độ mặc định của trẻ',
++            },
++        });
++    }
++});
++
+ // GET /api/progress/children/:childId - Guardian/admin view for a child profile
+ router.get('/children/:childId', authenticateToken, async (req: Request, res: Response) => {
+     try {

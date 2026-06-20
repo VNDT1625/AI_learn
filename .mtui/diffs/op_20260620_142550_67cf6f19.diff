@@ -1,0 +1,11 @@
+@@ -153,8 +153,8 @@
+   ];
+ 
+   return (
+-    <main className="bg-slate-50">
+-      <section className="section-shell page-band">
++    <main className="campus-shell">
++      <section className="section-shell py-12 lg:py-16">
+         <div className="overflow-hidden rounded-[24px] bg-slate-900 text-white shadow-xl">
+           <div className="grid gap-6 p-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-center lg:p-10">
+             <motion.div

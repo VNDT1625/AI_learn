@@ -1,0 +1,16 @@
+@@ -12,12 +12,15 @@
+   House,
+   Robot,
+   ShoppingBag,
++  SignIn,
++  SignOut,
+   Sparkle,
+   UsersThree,
+   X,
+ } from "@phosphor-icons/react";
+ import { AdvisorPanel } from "@/components/AdvisorPanel";
+ import { WelcomeModal } from "@/components/WelcomeModal";
++import { useAuthStore } from "@/lib/auth-store";
+ import { useCharacterStore } from "@/lib/character-store";
+ 
+ type AppFrameProps = {

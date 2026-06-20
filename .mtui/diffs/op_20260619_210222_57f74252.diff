@@ -1,0 +1,148 @@
+@@ -127,16 +127,89 @@
+   }
+ }
+ 
+-function buildGeminiPrompt(place: SelectedPlace): string {
++function buildPlaceAnalysisPrompt(place: SelectedPlace): string {
+   const locationLabel = place.placeName || place.address || "địa điểm bé chọn";
+ 
+   return `Bạn là chuyên gia giáo dục an toàn giao thông cho trẻ 6-11 tuổi.\n\nHãy phân tích ảnh Google Map/Street View của địa điểm: ${locationLabel}.\nTạo một bối cảnh game học tập từ góc nhìn của trẻ. Nội dung phải nhẹ nhàng, tích cực, không mô tả tai nạn chi tiết, không khuyến khích trẻ tự qua đường nguy hiểm, luôn nhắc đi cùng người lớn khi cần.\n\nChỉ trả về JSON thuần theo schema:\n{\n  "sceneType": "school_gate|crosswalk|intersection|park|bus_stop|street|unknown",\n  "summary": "...",\n  "childPerspective": "...",\n  "visibleObjects": ["..."],\n  "trafficRisks": ["..."],\n  "safeActions": ["..."],\n  "lessonTitle": "...",\n  "lessonObjective": "...",\n  "questions": [\n    { "question": "...", "options": ["...", "...", "..."], "correctAnswer": "...", "explanation": "..." }\n  ],\n  "motionPlan": [\n    { "character": "Mascot", "motion": "wave|walk|point|warn|celebrate|thinking", "text": "..." }\n  ]\n}\n\nGiới hạn: tối đa 3 câu hỏi, tối đa 5 rủi ro, tối đa 5 hành động an toàn.`;
+ }
+ 
+-export async function analyzePlaceWithGemini(place: SelectedPlace, imageUrl?: string): Promise<{ analysis: GeminiPlaceAnalysis; source: "gemini" | "fallback" }> {
++type AiSource = "gemini" | "openrouter" | "fallback";
++
++async function analyzeWithGemini(place: SelectedPlace, image: { mimeType: string; data: string }): Promise<GeminiPlaceAnalysis | null> {
+   const apiKey = process.env.GEMINI_API_KEY;
++  if (!apiKey) return null;
++
++  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
++    method: "POST",
++    headers: { "Content-Type": "application/json" },
++    body: JSON.stringify({
++      contents: [
++        {
++          role: "user",
++          parts: [
++            { text: buildPlaceAnalysisPrompt(place) },
++            { inline_data: { mime_type: image.mimeType, data: image.data } },
++          ],
++        },
++      ],
++      generationConfig: {
++        temperature: 0.35,
++        maxOutputTokens: 1800,
++        responseMimeType: "application/json",
++      },
++    }),
++  });
++
++  if (!response.ok) return null;
++
++  const json = await response.json() as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
++  const text = json.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("\n") ?? "";
++  const parsed = extractJson(text);
++  return parsed && parsed.questions.length > 0 ? parsed : null;
++}
++
++async function analyzeWithOpenRouter(place: SelectedPlace, image: { mimeType: string; data: string }): Promise<GeminiPlaceAnalysis | null> {
++  const apiKey = process.env.OPENROUTER_API_KEY || process.env.NINEROUTER_API_KEY;
++  if (!apiKey) return null;
++
++  const baseUrl = (process.env.OPENROUTER_BASE_URL || process.env.NINEROUTER_BASE_URL || "https://openrouter.ai/api/v1").replace(/\/$/, "");
++  const model = process.env.OPENROUTER_MODEL || process.env.NINEROUTER_MODEL || "openai/gpt-4o-mini";
++
++  const response = await fetch(`${baseUrl}/chat/completions`, {
++    method: "POST",
++    headers: {
++      "Content-Type": "application/json",
++      Authorization: `Bearer ${apiKey}`,
++      "HTTP-Referer": process.env.OPENROUTER_SITE_URL || "http://localhost:3000",
++      "X-Title": process.env.OPENROUTER_APP_NAME || "AI Education Local Game",
++    },
++    body: JSON.stringify({
++      model,
++      temperature: 0.35,
++      max_tokens: 1800,
++      response_format: { type: "json_object" },
++      messages: [
++        {
++          role: "user",
++          content: [
++            { type: "text", text: buildPlaceAnalysisPrompt(place) },
++            { type: "image_url", image_url: { url: `data:${image.mimeType};base64,${image.data}` } },
++          ],
++        },
++      ],
++    }),
++  });
++
++  if (!response.ok) return null;
+ 
+-  if (!apiKey || !imageUrl) {
++  const json = await response.json() as { choices?: { message?: { content?: string } }[] };
++  const text = json.choices?.[0]?.message?.content ?? "";
++  const parsed = extractJson(text);
++  return parsed && parsed.questions.length > 0 ? parsed : null;
++}
++
++export async function analyzePlaceWithGemini(place: SelectedPlace, imageUrl?: string): Promise<{ analysis: GeminiPlaceAnalysis; source: AiSource }> {
++  if (!imageUrl) {
+     return { analysis: createFallbackPlaceAnalysis(place), source: "fallback" };
+   }
+ 
+@@ -146,41 +219,22 @@
+   }
+ 
+   try {
+-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+-      method: "POST",
+-      headers: { "Content-Type": "application/json" },
+-      body: JSON.stringify({
+-        contents: [
+-          {
+-            role: "user",
+-            parts: [
+-              { text: buildGeminiPrompt(place) },
+-              { inline_data: { mime_type: image.mimeType, data: image.data } },
+-            ],
+-          },
+-        ],
+-        generationConfig: {
+-          temperature: 0.35,
+-          maxOutputTokens: 1800,
+-          responseMimeType: "application/json",
+-        },
+-      }),
+-    });
+-
+-    if (!response.ok) {
+-      return { analysis: createFallbackPlaceAnalysis(place), source: "fallback" };
++    const geminiAnalysis = await analyzeWithGemini(place, image);
++    if (geminiAnalysis) {
++      return { analysis: geminiAnalysis, source: "gemini" };
+     }
+-
+-    const json = await response.json() as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+-    const text = json.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("\n") ?? "";
+-    const parsed = extractJson(text);
++  } catch {
++    // Nếu Gemini lỗi, tiếp tục thử OpenRouter/9router fallback.
++  }
+ 
+-    if (!parsed || parsed.questions.length === 0) {
+-      return { analysis: createFallbackPlaceAnalysis(place), source: "fallback" };
++  try {
++    const openRouterAnalysis = await analyzeWithOpenRouter(place, image);
++    if (openRouterAnalysis) {
++      return { analysis: openRouterAnalysis, source: "openrouter" };
+     }
+-
+-    return { analysis: parsed, source: "gemini" };
+   } catch {
+-    return { analysis: createFallbackPlaceAnalysis(place), source: "fallback" };
++    // Nếu OpenRouter/9router cũng lỗi, dùng nội dung fallback an toàn bên dưới.
+   }
++
++  return { analysis: createFallbackPlaceAnalysis(place), source: "fallback" };
+ }

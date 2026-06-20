@@ -1,0 +1,55 @@
+@@ -246,6 +246,54 @@
+     });
+ }
+ 
++export type AdminStats = {
++    total_players: number;
++    total_guardians: number;
++    total_sessions: number;
++    active_games: number;
++    average_stars: number;
++    average_score: number;
++    per_game: Array<{
++        id: string;
++        title: string;
++        topic: string;
++        total_sessions: number;
++        completed_sessions: number;
++        average_stars: number;
++        average_score: number;
++    }>;
++};
++
++export type AdminGame = ApiGame & {
++    lessons?: ApiLesson[];
++    traffic_signs?: Array<{
++        id: string;
++        name: string;
++        meaning: string;
++        image_url: string;
++        category: string;
++        explanation_for_kids: string;
++        related_game_id: string | null;
++        created_at: string;
++        updated_at: string;
++    }>;
++};
++
++export function getAdminStats(token?: string | null) {
++    return request<{ stats: AdminStats }>("/api/admin/stats", { token });
++}
++
++export function getAdminGames(token?: string | null) {
++    return request<{ games: AdminGame[] }>("/api/admin/games", { token });
++}
++
++export function getAdminBadges(token?: string | null) {
++    return request<{ badges: Array<ApiBadge & { criteria: string; created_at: string }> }>(
++        "/api/admin/badges",
++        { token },
++    );
++}
++
+ export function analyzeLocalPlace(input: SelectedPlace) {
+     return request<AnalyzeLocalPlaceResponse>("/api/local-games/analyze-place", {
+         method: "POST",

@@ -1,0 +1,17 @@
+@@ -190,12 +190,12 @@
+ 
+       {children}
+ 
+-      <footer className="border-t border-slate-200 bg-white">
++      <footer className="border-t border-white/70 bg-white/70 backdrop-blur-2xl">
+         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+-          <p className="font-bold text-slate-700">
+-            Bé Vui Giao Thông - học an toàn qua trò chơi.
++          <p className="font-extrabold text-slate-800">
++            Bé Vui Giao Thông — Future School Campus cho mọi trẻ em.
+           </p>
+-          <p>Thiết kế cho học sinh tiểu học, phụ huynh và giáo viên.</p>
++          <p>Accessible-by-default: icon, chữ, hình dạng và tương phản rõ ràng.</p>
+         </div>
+       </footer>
+ 

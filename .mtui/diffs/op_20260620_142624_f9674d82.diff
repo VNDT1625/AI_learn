@@ -1,0 +1,12 @@
+@@ -225,10 +225,7 @@
+             const Icon = s.icon;
+             return (
+               <div key={s.label} className="campus-card flex items-center gap-4">
+-                <span
+-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-card text-white"
+-                  style={{ backgroundColor: s.accent }}
+-                >
++                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-white">
+                   <Icon size={28} weight="fill" />
+                 </span>
+                 <div>

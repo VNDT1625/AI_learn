@@ -1,0 +1,31 @@
+@@ -145,8 +145,8 @@
+                       aria-current={active ? "page" : undefined}
+                       className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full px-4 text-sm font-extrabold transition ${
+                         active
+-                          ? "bg-slate-950 text-white shadow-lg shadow-slate-900/15"
+-                          : "text-slate-600 hover:bg-white/80 hover:text-slate-950"
++                          ? "bg-blue-600 text-white shadow-lg shadow-blue-500/15"
++                          : "text-slate-600 hover:bg-white/80 hover:text-blue-900"
+                       }`}
+                     >
+                       <Icon size={18} weight={active ? "fill" : "bold"} />
+@@ -157,8 +157,8 @@
+               </nav>
+ 
+               {user && token ? (
+-                <div className="hidden shrink-0 items-center gap-2 rounded-full border border-green-100 bg-white px-3 py-1.5 shadow-sm lg:flex">
+-                  <span className="max-w-[120px] truncate text-xs font-extrabold text-slate-700">
++                <div className="hidden shrink-0 items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-1.5 shadow-sm lg:flex">
++                  <span className="max-w-[120px] truncate text-xs font-extrabold text-blue-900">
+                     {user.name}
+                   </span>
+                   <button
+@@ -174,7 +174,7 @@
+               ) : (
+                 <Link
+                   href={`/login?next=${encodeURIComponent(pathname)}`}
+-                  className="hidden min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-slate-950 px-4 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 lg:flex"
++                  className="hidden min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-blue-600 px-4 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 lg:flex"
+                 >
+                   <SignIn size={18} weight="bold" />
+                   Đăng nhập

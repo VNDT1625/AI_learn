@@ -1,0 +1,16 @@
+@@ -157,12 +157,12 @@
+                 <div
+                   className={`mt-4 rounded-xl border-2 p-3.5 text-sm font-bold leading-relaxed ${
+                     selected.isCorrect
+-                      ? "border-green-200 bg-green-50 text-green-800"
+-                      : "border-amber-200 bg-amber-50 text-amber-800"
++                      ? "border-slate-950 bg-white text-slate-900 accessible-pattern"
++                      : "border-amber-300 bg-amber-50 text-slate-900"
+                   }`}
+                 >
+                   <span className="mr-2 text-base">
+-                    {selected.isCorrect ? "💬 Bé An nói:" : "😊 Bé An nói:"}
++                    {selected.isCorrect ? "✅ Đúng rồi — Bé An nói:" : "⚠️ Cùng xem lại — Bé An nói:"}
+                   </span>
+                   {selected.feedback}
+                 </div>

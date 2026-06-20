@@ -1,0 +1,3724 @@
+{
+  "version": 2,
+  "rootPath": "C:\\NDT\\PJ\\AI_Education-main",
+  "graphVersion": 5,
+  "builtAt": 1781812183484,
+  "language": "vi-VN",
+  "overview": {
+    "tagline": "Nền tảng web giáo dục an toàn giao thông cho trẻ em thông qua các mini game tương tác.",
+    "description": "Dự án là một ứng dụng học tập an toàn giao thông dành cho trẻ em, kết hợp các trò chơi nhỏ (mini game) như 'Đèn Xanh Qua Đường', quan sát trái phải và đội mũ bảo hiểm để dạy kỹ năng an toàn. Hệ thống theo dõi tiến độ họcập, tính điểm, trao huy hiệu và có khu vực riêng cho phụ huynh cùng tính năng tư vấn (advisor).\n\nMã nguồn được tổ chức theo ba phần chính. `frontend` là ứng dụng Next.js dùng App Router, với các trang trong `frontend/app` (kids, learn, games, parent, advisor, login, pricing) và bộ component giao diện trong `frontend/components`; phần trò chơi tích hợp Phaser qua `frontend/lib/phaser`. `backend` cung cấp các API route (auth, games, progress) cùng các tiện ích xác thực, kiểm tra dữ liệu và tính điểm, sử dụng Prisma làm lớp truy cập cơ sở dữ liệu. Gói `shared/src/types` chứa các kiểu dữ liệu dùng chung giữa frontend và backend (User, MiniGame, GameScore, GameProgress, Badge...).\n\nBackend xử lý đăng nhập bằng JWT (generateToken, verifyToken) và băm mật khẩu bằng bcryptjs, với lớp validation thân thiện cho trẻ em. Dữ liệu mẫu ban đầu được khởi tạo qua `backend/prisma/sed.ts`. Để chạy dự án, thông thường bạn sed cơ sở dữ liệu Prisma, khởi động server backend từ `backend/src/index.ts`, rồi chạy ứng dụng Next.js ở `frontend` (cấu hình trong `next.config.mjs`, `tailwind.config.ts`, `postcss.config.mjs`).\n\nLưu ý cho người mới: hãy bắt đầu từ các kiểu dữ liệu dùng chung để hiểu mô hình dữ liệu, sau đó xem điểm khởi chạy của cả hai phía và luồng game để nắm cách mọi thứ kết nối với nhau.",
+    "technologies": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Prisma",
+      "Tailwind CSS",
+      "Phaser",
+      "JWT",
+      "bcryptjs"
+    ],
+    "entryPoints": [
+      "backend/src/index.ts",
+      "frontend/app/page.tsx",
+      "frontend/app/layout.tsx",
+      "backend/src/routes/games.ts",
+      "shared/src/types/api.ts",
+      "backend/prisma/seed.ts"
+    ]
+  },
+  "runbook": {
+    "commands": [],
+    "env": [
+      "BCRYPT_SALT_ROUNDS",
+      "FRONTEND_URL",
+      "JWT_EXPIRES_IN",
+      "JWT_SECRET",
+      "NEXT_PUBLIC_API_URL",
+      "NODE_ENV",
+      "PORT"
+    ],
+    "ports": [
+      3000,
+      3001
+    ]
+  },
+  "modules": [
+    {
+      "id": "frontend/components",
+      "label": "components",
+      "layer": "ui",
+      "summary": "frontend/components groups 14 ui files. Key files: AdvisorPanel.tsx, AnimatedSection.tsx, AppFrame.tsx. Entry paths: frontend/components/AdvisorPanel.tsx, frontend/components/AnimatedSection.tsx, frontend/components/AppFrame.tsx. 14/14 files still use deterministic summaries.",
+      "fingerprint": "u2-1e4ojpr",
+      "fileCount": 14,
+      "files": [
+        "frontend/components/AdvisorPanel.tsx",
+        "frontend/components/AnimatedSection.tsx",
+        "frontend/components/AppFrame.tsx",
+        "frontend/components/CharacterLessonMode.tsx",
+        "frontend/components/CharacterMascot.tsx",
+        "frontend/components/GameIcon.tsx",
+        "frontend/components/GamePrototype.tsx",
+        "frontend/components/GameRunner.tsx",
+        "frontend/components/PhaserTrafficLight.tsx",
+        "frontend/components/QuestionPopup.tsx",
+        "frontend/components/ResultScreen.tsx",
+        "frontend/components/StoryGame.tsx",
+        "frontend/components/StorySceneBg.tsx",
+        "frontend/components/WelcomeModal.tsx"
+      ],
+      "parentId": "frontend",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/components/AdvisorPanel.tsx",
+        "frontend/components/AnimatedSection.tsx",
+        "frontend/components/AppFrame.tsx",
+        "frontend/components/CharacterLessonMode.tsx",
+        "frontend/components/CharacterMascot.tsx",
+        "frontend/components/GameIcon.tsx"
+      ]
+    },
+    {
+      "id": "frontend/lib",
+      "label": "lib",
+      "layer": "data",
+      "summary": "frontend/lib groups 8 data files. Key files: auth-store.ts, character-store.ts, mode-store.ts. Entry paths: frontend/lib/auth-store.ts, frontend/lib/character-store.ts, frontend/lib/mode-store.ts. 8/8 files still use deterministic summaries.",
+      "fingerprint": "if-1chyvsu",
+      "fileCount": 8,
+      "files": [
+        "frontend/lib/api.ts",
+        "frontend/lib/auth-store.ts",
+        "frontend/lib/character-store.ts",
+        "frontend/lib/law-content.ts",
+        "frontend/lib/mode-store.ts",
+        "frontend/lib/store-content.ts",
+        "frontend/lib/subscription-store.ts",
+        "frontend/lib/traffic-content.ts"
+      ],
+      "parentId": "frontend",
+      "childModuleIds": [
+        "frontend/lib/phaser"
+      ],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/lib/auth-store.ts",
+        "frontend/lib/character-store.ts",
+        "frontend/lib/mode-store.ts",
+        "frontend/lib/store-content.ts",
+        "frontend/lib/subscription-store.ts",
+        "frontend/lib/api.ts"
+      ]
+    },
+    {
+      "id": "shared/src/types",
+      "label": "types",
+      "layer": "util",
+      "summary": "shared/src/types groups 5 util files. Key files: api.ts, game.ts, progress.ts. Entry paths: shared/src/types/api.ts, shared/src/types/game.ts, shared/src/types/progress.ts. Related folders: shared/src. 5/5 files still use deterministic summaries.",
+      "fingerprint": "eb-1y91kb",
+      "fileCount": 5,
+      "files": [
+        "shared/src/types/api.ts",
+        "shared/src/types/game.ts",
+        "shared/src/types/progress.ts",
+        "shared/src/types/traffic-sign.ts",
+        "shared/src/types/user.ts"
+      ],
+      "parentId": "shared/src",
+      "childModuleIds": [],
+      "relatedModuleIds": [
+        "shared/src"
+      ],
+      "entryFiles": [
+        "shared/src/types/api.ts",
+        "shared/src/types/game.ts",
+        "shared/src/types/progress.ts",
+        "shared/src/types/traffic-sign.ts",
+        "shared/src/types/user.ts"
+      ]
+    },
+    {
+      "id": "frontend",
+      "label": "frontend",
+      "layer": "config",
+      "summary": "frontend groups 3 config files. Key files: next.config.mjs, postcss.config.mjs, tailwind.config.ts. Entry paths: frontend/next.config.mjs, frontend/postcss.config.mjs, frontend/tailwind.config.ts. 3/3 files still use deterministic summaries.",
+      "fingerprint": "aq-2ip1d1",
+      "fileCount": 3,
+      "files": [
+        "frontend/next.config.mjs",
+        "frontend/postcss.config.mjs",
+        "frontend/tailwind.config.ts"
+      ],
+      "parentId": null,
+      "childModuleIds": [
+        "frontend/app",
+        "frontend/components",
+        "frontend/lib",
+        "frontend/types"
+      ],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/next.config.mjs",
+        "frontend/postcss.config.mjs",
+        "frontend/tailwind.config.ts"
+      ]
+    },
+    {
+      "id": "types",
+      "label": "types",
+      "layer": "util",
+      "summary": "types groups 3 util files. Key files: index.ts, api.ts, game.ts. Entry paths: types/index.ts, types/api.ts, types/game.ts. 3/3 files still use deterministic summaries.",
+      "fingerprint": "6m-n91lof",
+      "fileCount": 3,
+      "files": [
+        "types/api.ts",
+        "types/game.ts",
+        "types/index.ts"
+      ],
+      "parentId": null,
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "types/index.ts",
+        "types/api.ts",
+        "types/game.ts"
+      ]
+    },
+    {
+      "id": "backend/src/routes",
+      "label": "routes",
+      "layer": "api",
+      "summary": "backend/src/routes groups 3 api files. Key files: progress.ts, auth.ts, games.ts. Entry paths: backend/src/routes/progress.ts, backend/src/routes/auth.ts, backend/src/routes/games.ts. Related folders: backend/src, backend/src/utils. 3/3 files still use deterministic summaries.",
+      "fingerprint": "cp-1w03kte",
+      "fileCount": 3,
+      "files": [
+        "backend/src/routes/auth.ts",
+        "backend/src/routes/games.ts",
+        "backend/src/routes/progress.ts"
+      ],
+      "parentId": "backend/src",
+      "childModuleIds": [],
+      "relatedModuleIds": [
+        "backend/src",
+        "backend/src/utils"
+      ],
+      "entryFiles": [
+        "backend/src/routes/progress.ts",
+        "backend/src/routes/auth.ts",
+        "backend/src/routes/games.ts"
+      ]
+    },
+    {
+      "id": "backend/src/utils",
+      "label": "utils",
+      "layer": "util",
+      "summary": "backend/src/utils groups 3 util files. Key files: auth.ts, validation.ts, scoring.ts. Entry paths: backend/src/utils/auth.ts, backend/src/utils/validation.ts, backend/src/utils/scoring.ts. Related folders: backend/src/routes. 3/3 files still use deterministic summaries.",
+      "fingerprint": "be-23e0f9",
+      "fileCount": 3,
+      "files": [
+        "backend/src/utils/auth.ts",
+        "backend/src/utils/scoring.ts",
+        "backend/src/utils/validation.ts"
+      ],
+      "parentId": "backend/src",
+      "childModuleIds": [],
+      "relatedModuleIds": [
+        "backend/src/routes"
+      ],
+      "entryFiles": [
+        "backend/src/utils/auth.ts",
+        "backend/src/utils/validation.ts",
+        "backend/src/utils/scoring.ts"
+      ]
+    },
+    {
+      "id": "frontend/app",
+      "label": "app",
+      "layer": "ui",
+      "summary": "frontend/app groups 2 ui files. Key files: layout.tsx, page.tsx. Entry paths: frontend/app/layout.tsx, frontend/app/page.tsx. 2/2 files still use deterministic summaries.",
+      "fingerprint": "c5-rbgi0l",
+      "fileCount": 2,
+      "files": [
+        "frontend/app/layout.tsx",
+        "frontend/app/page.tsx"
+      ],
+      "parentId": "frontend",
+      "childModuleIds": [
+        "frontend/app/advisor",
+        "frontend/app/games",
+        "frontend/app/kids",
+        "frontend/app/learn",
+        "frontend/app/login",
+        "frontend/app/parent",
+        "frontend/app/pricing",
+        "frontend/app/progress",
+        "frontend/app/store"
+      ],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/app/layout.tsx",
+        "frontend/app/page.tsx"
+      ]
+    },
+    {
+      "id": "frontend/app/games",
+      "label": "games",
+      "layer": "ui",
+      "summary": "frontend/app/games groups 2 ui files. Key files: page.tsx, page.tsx. Entry paths: frontend/app/games/page.tsx, frontend/app/games/[slug]/page.tsx. 2/2 files still use deterministic summaries.",
+      "fingerprint": "80-18g1kft",
+      "fileCount": 2,
+      "files": [
+        "frontend/app/games/page.tsx",
+        "frontend/app/games/[slug]/page.tsx"
+      ],
+      "parentId": "frontend/app",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/app/games/page.tsx",
+        "frontend/app/games/[slug]/page.tsx"
+      ]
+    },
+    {
+      "id": "frontend/app/learn",
+      "label": "learn",
+      "layer": "ui",
+      "summary": "Module UI cho khu vực học tập (Learn) trong ứng dụng Next.js. Gồm trang danh sách chủ đề luật giao thông và trang chi tiết từng chủ đề kèm phần quiz. Phụ thuộc vào lib/law-content để lấy nội dung và lib/subscription-store để kiểm tra quyền truy cập theo gói (free/pro).",
+      "fingerprint": "80-11i5ppa",
+      "fileCount": 2,
+      "files": [
+        "frontend/app/learn/page.tsx",
+        "frontend/app/learn/[topic]/page.tsx"
+      ],
+      "parentId": "frontend/app",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/app/learn/page.tsx",
+        "frontend/app/learn/[topic]/page.tsx"
+      ]
+    },
+    {
+      "id": "frontend/app/parent",
+      "label": "parent",
+      "layer": "ui",
+      "summary": "frontend/app/parent groups 2 ui files. Key files: page.tsx, page.tsx. Entry paths: frontend/app/parent/page.tsx, frontend/app/parent/progress/page.tsx. 2/2 files still use deterministic summaries.",
+      "fingerprint": "89-1ptqzfr",
+      "fileCount": 2,
+      "files": [
+        "frontend/app/parent/page.tsx",
+        "frontend/app/parent/progress/page.tsx"
+      ],
+      "parentId": "frontend/app",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/app/parent/page.tsx",
+        "frontend/app/parent/progress/page.tsx"
+      ]
+    },
+    {
+      "id": "frontend/lib/phaser",
+      "label": "phaser",
+      "layer": "util",
+      "summary": "Module tiện ích chứa các scene Phaser dùng cho mini game giáo dục về an toàn giao thông. StoryScene là scene tương tác chung tái sử dụng cho 5 mini game, còn TrafficLightScene là scene cụ thể cho trò chơi qua đường theo đèn. Các scene phát sự kiện (điểm, thông điệp, kết thúc) ra ngoài để React xử lý.",
+      "fingerprint": "8p-10aemt5",
+      "fileCount": 2,
+      "files": [
+        "frontend/lib/phaser/StoryScene.ts",
+        "frontend/lib/phaser/TrafficLightScene.ts"
+      ],
+      "parentId": "frontend/lib",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/lib/phaser/StoryScene.ts",
+        "frontend/lib/phaser/TrafficLightScene.ts"
+      ]
+    },
+    {
+      "id": "backend/prisma",
+      "label": "prisma",
+      "layer": "unknown",
+      "summary": "Module Prisma phía backend chứa script seed dữ liệu cho cơ sở dữ liệu. Khởi tạo dữ liệu mẫu cho các mini game (5 trò theo guide.md) và sử dụng bcrypt để băm mật khẩu khi tạo dữ liệu người dùng.",
+      "fingerprint": "4z-wrjq13",
+      "fileCount": 1,
+      "files": [
+        "backend/prisma/seed.ts"
+      ],
+      "parentId": null,
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "backend/prisma/seed.ts"
+      ]
+    },
+    {
+      "id": "backend/src",
+      "label": "src",
+      "layer": "unknown",
+      "summary": "backend/src groups 1 unknown file. Key files: index.ts. Entry paths: backend/src/index.ts. Related folders: backend/src/routes. 1/1 files still use deterministic summaries.",
+      "fingerprint": "7e-11xn9c1",
+      "fileCount": 1,
+      "files": [
+        "backend/src/index.ts"
+      ],
+      "parentId": null,
+      "childModuleIds": [
+        "backend/src/routes",
+        "backend/src/utils"
+      ],
+      "relatedModuleIds": [
+        "backend/src/routes"
+      ],
+      "entryFiles": [
+        "backend/src/index.ts"
+      ]
+    },
+    {
+      "id": "frontend/types",
+      "label": "types",
+      "layer": "util",
+      "summary": "Module khai báo kiểu (type declarations) cho frontend. Mở rộng kiểu của thư viện bên thứ ba để phù hợp nhu cầu dự án.",
+      "fingerprint": "5r-129iw1",
+      "fileCount": 1,
+      "files": [
+        "frontend/types/phosphor-icons.d.ts"
+      ],
+      "parentId": "frontend",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/types/phosphor-icons.d.ts"
+      ]
+    },
+    {
+      "id": "shared/src",
+      "label": "src",
+      "layer": "util",
+      "summary": "shared/src groups 1 util file. Key files: index.ts. Entry paths: shared/src/index.ts. Related folders: shared/src/types. 1/1 files still use deterministic summaries.",
+      "fingerprint": "6k-1go5td3",
+      "fileCount": 1,
+      "files": [
+        "shared/src/index.ts"
+      ],
+      "parentId": null,
+      "childModuleIds": [
+        "shared/src/types"
+      ],
+      "relatedModuleIds": [
+        "shared/src/types"
+      ],
+      "entryFiles": [
+        "shared/src/index.ts"
+      ]
+    },
+    {
+      "id": "frontend/app/advisor",
+      "label": "advisor",
+      "layer": "ui",
+      "summary": "Module UI cho trang Cố vấn (Advisor) - trợ lý trả lời câu hỏi về an toàn giao thông cho trẻ. Hiển thị các nguyên tắc trả lời và nhúng component AdvisorPanel để tương tác chat.",
+      "fingerprint": "5t-fzugwc",
+      "fileCount": 1,
+      "files": [
+        "frontend/app/advisor/page.tsx"
+      ],
+      "parentId": "frontend/app",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/app/advisor/page.tsx"
+      ]
+    },
+    {
+      "id": "frontend/app/kids",
+      "label": "kids",
+      "layer": "ui",
+      "summary": "frontend/app/kids groups 1 ui file. Key files: page.tsx. Entry paths: frontend/app/kids/page.tsx. 1/1 files still use deterministic summaries.",
+      "fingerprint": "5j-1vcpoc4",
+      "fileCount": 1,
+      "files": [
+        "frontend/app/kids/page.tsx"
+      ],
+      "parentId": "frontend/app",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/app/kids/page.tsx"
+      ]
+    },
+    {
+      "id": "frontend/app/login",
+      "label": "login",
+      "layer": "ui",
+      "summary": "Module UI cho trang đăng nhập/đăng ký. Sử dụng useAuthStore để xử lý login/register, đọc tham số 'next' từ URL để điều hướng sau khi đăng nhập (mặc định /games).",
+      "fingerprint": "5n-11clbo7",
+      "fileCount": 1,
+      "files": [
+        "frontend/app/login/page.tsx"
+      ],
+      "parentId": "frontend/app",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/app/login/page.tsx"
+      ]
+    },
+    {
+      "id": "frontend/app/pricing",
+      "label": "pricing",
+      "layer": "ui",
+      "summary": "Module UI cho trang bảng giá (Pricing). Hiển thị các gói từ lib/store-content, định dạng giá VND và cho phép người dùng chọn/đăng ký gói thông qua useSubscriptionStore với bước xác nhận thanh toán.",
+      "fingerprint": "5s-m8bito",
+      "fileCount": 1,
+      "files": [
+        "frontend/app/pricing/page.tsx"
+      ],
+      "parentId": "frontend/app",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/app/pricing/page.tsx"
+      ]
+    },
+    {
+      "id": "frontend/app/progress",
+      "label": "progress",
+      "layer": "ui",
+      "summary": "Module UI cho trang Tiến độ (Progress). Tổng hợp số liệu học tập (số hoàn thành, sao, điểm trung bình) từ lib/traffic-content và hiển thị qua các thẻ thống kê StatCard.",
+      "fingerprint": "5w-5i0jkv",
+      "fileCount": 1,
+      "files": [
+        "frontend/app/progress/page.tsx"
+      ],
+      "parentId": "frontend/app",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/app/progress/page.tsx"
+      ]
+    },
+    {
+      "id": "frontend/app/store",
+      "label": "store",
+      "layer": "data",
+      "summary": "frontend/app/store groups 1 data file. Key files: page.tsx. Entry paths: frontend/app/store/page.tsx. 1/1 files still use deterministic summaries.",
+      "fingerprint": "5m-1fepyh3",
+      "fileCount": 1,
+      "files": [
+        "frontend/app/store/page.tsx"
+      ],
+      "parentId": "frontend/app",
+      "childModuleIds": [],
+      "relatedModuleIds": [],
+      "entryFiles": [
+        "frontend/app/store/page.tsx"
+      ]
+    }
+  ],
+  "moduleEdges": [
+    {
+      "from": "backend/src",
+      "to": "backend/src/routes",
+      "weight": 3
+    },
+    {
+      "from": "shared/src",
+      "to": "shared/src/types",
+      "weight": 5
+    },
+    {
+      "from": "backend/src/routes",
+      "to": "backend/src/utils",
+      "weight": 6
+    }
+  ],
+  "files": [
+    {
+      "path": "frontend/next.config.mjs",
+      "label": "next.config.mjs",
+      "group": "frontend",
+      "layer": "config",
+      "summary": "`next.config.mjs` là một tệp javascript cấu hình dự án / build / công cụ. Tệp khai báo headers.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "headers",
+          "kind": "method",
+          "line": 12,
+          "endLine": 31,
+          "calls": []
+        }
+      ],
+      "language": "javascript",
+      "importedBy": 0,
+      "fingerprint": "nu-3gztll"
+    },
+    {
+      "path": "frontend/postcss.config.mjs",
+      "label": "postcss.config.mjs",
+      "group": "frontend",
+      "layer": "config",
+      "summary": "`postcss.config.mjs` là một tệp javascript cấu hình dự án / build / công cụ.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [],
+      "language": "javascript",
+      "importedBy": 0,
+      "fingerprint": "3r-12f1h36"
+    },
+    {
+      "path": "frontend/tailwind.config.ts",
+      "label": "tailwind.config.ts",
+      "group": "frontend",
+      "layer": "config",
+      "summary": "`tailwind.config.ts` là một tệp typescript cấu hình dự án / build / công cụ.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "28u-1n9xxhh"
+    },
+    {
+      "path": "types/api.ts",
+      "label": "api.ts",
+      "group": "types",
+      "layer": "api",
+      "summary": "`api.ts` là một tệp typescript cung cấp bề mặt API (route / handler / endpoint). Tệp khai báo User, MiniGame, GameScore và 16 ký hiệu khác. Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "Role",
+          "kind": "type",
+          "line": 2,
+          "endLine": 3,
+          "calls": []
+        },
+        {
+          "name": "User",
+          "kind": "interface",
+          "line": 4,
+          "endLine": 12,
+          "calls": [
+            "Role"
+          ]
+        },
+        {
+          "name": "MiniGame",
+          "kind": "interface",
+          "line": 13,
+          "endLine": 24,
+          "calls": []
+        },
+        {
+          "name": "GameScore",
+          "kind": "interface",
+          "line": 25,
+          "endLine": 35,
+          "calls": []
+        },
+        {
+          "name": "Lesson",
+          "kind": "interface",
+          "line": 36,
+          "endLine": 46,
+          "calls": []
+        },
+        {
+          "name": "Badge",
+          "kind": "interface",
+          "line": 47,
+          "endLine": 58,
+          "calls": []
+        },
+        {
+          "name": "UserBadge",
+          "kind": "interface",
+          "line": 59,
+          "endLine": 66,
+          "calls": [
+            "Badge"
+          ]
+        },
+        {
+          "name": "TrafficSign",
+          "kind": "interface",
+          "line": 67,
+          "endLine": 80,
+          "calls": []
+        },
+        {
+          "name": "RegisterRequest",
+          "kind": "interface",
+          "line": 81,
+          "endLine": 87,
+          "calls": [
+            "Role"
+          ]
+        },
+        {
+          "name": "RegisterResponse",
+          "kind": "interface",
+          "line": 88,
+          "endLine": 92,
+          "calls": [
+            "User"
+          ]
+        },
+        {
+          "name": "LoginRequest",
+          "kind": "interface",
+          "line": 93,
+          "endLine": 97,
+          "calls": []
+        },
+        {
+          "name": "LoginResponse",
+          "kind": "interface",
+          "line": 98,
+          "endLine": 102,
+          "calls": [
+            "User"
+          ]
+        },
+        {
+          "name": "StartGameSessionRequest",
+          "kind": "interface",
+          "line": 103,
+          "endLine": 106,
+          "calls": []
+        },
+        {
+          "name": "StartGameSessionResponse",
+          "kind": "interface",
+          "line": 107,
+          "endLine": 113,
+          "calls": []
+        },
+        {
+          "name": "CompleteGameSessionRequest",
+          "kind": "interface",
+          "line": 114,
+          "endLine": 118,
+          "calls": []
+        },
+        {
+          "name": "CompleteGameSessionResponse",
+          "kind": "interface",
+          "line": 119,
+          "endLine": 124,
+          "calls": [
+            "GameScore",
+            "Lesson",
+            "Badge"
+          ]
+        },
+        {
+          "name": "UserProgressResponse",
+          "kind": "interface",
+          "line": 125,
+          "endLine": 142,
+          "calls": []
+        },
+        {
+          "name": "ErrorResponse",
+          "kind": "interface",
+          "line": 143,
+          "endLine": 150,
+          "calls": []
+        },
+        {
+          "name": "ApiResponse",
+          "kind": "interface",
+          "line": 151,
+          "endLine": 160,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "2gf-1obd0t0"
+    },
+    {
+      "path": "types/game.ts",
+      "label": "game.ts",
+      "group": "types",
+      "layer": "util",
+      "summary": "`game.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung. Tệp khai báo TrafficLightGameState, LookLeftRightGameState, HelmetSafetyGameState và 12 ký hiệu khác. Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "GameType",
+          "kind": "type",
+          "line": 2,
+          "endLine": 8,
+          "calls": []
+        },
+        {
+          "name": "LightColor",
+          "kind": "type",
+          "line": 9,
+          "endLine": 10,
+          "calls": []
+        },
+        {
+          "name": "ObservationDirection",
+          "kind": "type",
+          "line": 11,
+          "endLine": 12,
+          "calls": []
+        },
+        {
+          "name": "ItemType",
+          "kind": "type",
+          "line": 13,
+          "endLine": 14,
+          "calls": []
+        },
+        {
+          "name": "PathChoice",
+          "kind": "type",
+          "line": 15,
+          "endLine": 17,
+          "calls": []
+        },
+        {
+          "name": "TrafficLightGameState",
+          "kind": "interface",
+          "line": 18,
+          "endLine": 25,
+          "calls": [
+            "LightColor"
+          ]
+        },
+        {
+          "name": "LookLeftRightGameState",
+          "kind": "interface",
+          "line": 26,
+          "endLine": 33,
+          "calls": [
+            "ObservationDirection"
+          ]
+        },
+        {
+          "name": "HelmetSafetyGameState",
+          "kind": "interface",
+          "line": 34,
+          "endLine": 41,
+          "calls": []
+        },
+        {
+          "name": "TrafficSignsGameState",
+          "kind": "interface",
+          "line": 42,
+          "endLine": 47,
+          "calls": [
+            "TrafficSignQuestion"
+          ]
+        },
+        {
+          "name": "TrafficSignQuestion",
+          "kind": "interface",
+          "line": 48,
+          "endLine": 60,
+          "calls": []
+        },
+        {
+          "name": "SafeRouteGameState",
+          "kind": "interface",
+          "line": 61,
+          "endLine": 72,
+          "calls": [
+            "PathChoice"
+          ]
+        },
+        {
+          "name": "GameSession",
+          "kind": "interface",
+          "line": 73,
+          "endLine": 88,
+          "calls": [
+            "GameType",
+            "TrafficLightGameState",
+            "LookLeftRightGameState",
+            "HelmetSafetyGameState",
+            "TrafficSignsGameState",
+            "SafeRouteGameState"
+          ]
+        },
+        {
+          "name": "ScoreResult",
+          "kind": "interface",
+          "line": 89,
+          "endLine": 96,
+          "calls": []
+        },
+        {
+          "name": "OnGameComplete",
+          "kind": "type",
+          "line": 97,
+          "endLine": 97,
+          "calls": []
+        },
+        {
+          "name": "OnGameExit",
+          "kind": "type",
+          "line": 98,
+          "endLine": 100,
+          "calls": [
+            "OnGameComplete"
+          ]
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "1wt-1b7ashg"
+    },
+    {
+      "path": "types/index.ts",
+      "label": "index.ts",
+      "group": "types",
+      "layer": "util",
+      "summary": "`index.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "2f-poi8ws"
+    },
+    {
+      "path": "backend/prisma/seed.ts",
+      "label": "seed.ts",
+      "group": "backend",
+      "layer": "data",
+      "summary": "Script seed cơ sở dữ liệu bằng PrismaClient. Hàm main upsert dữ liệu cho các mini game (ví dụ chủ đề 'traffic-light' - Đèn Xanh Qua Đường) và dùng bcryptjs để băm mật khẩu. Dùng để khởi tạo dữ liệu mẫu ban đầu.",
+      "summarySource": "llm",
+      "tags": [
+        "prisma",
+        "seed",
+        "database",
+        "backend"
+      ],
+      "symbols": [
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 5,
+          "endLine": 384,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "bx4-1dkljeu"
+    },
+    {
+      "path": "backend/src/index.ts",
+      "label": "index.ts",
+      "group": "backend",
+      "layer": "unknown",
+      "summary": "`index.ts` là một tệp typescript là một phần của mã nguồn. Tệp khai báo ErrorResponse.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "ErrorResponse",
+          "kind": "interface",
+          "line": 81,
+          "endLine": 121,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "2m7-22xkvq"
+    },
+    {
+      "path": "frontend/app/layout.tsx",
+      "label": "layout.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`layout.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo RootLayout, metadata.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "metadata",
+          "kind": "constant",
+          "line": 17,
+          "endLine": 30,
+          "calls": []
+        },
+        {
+          "name": "RootLayout",
+          "kind": "component",
+          "line": 31,
+          "endLine": 45,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "r5-g0cgw9"
+    },
+    {
+      "path": "frontend/app/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`page.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo LandingPage.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "LandingPage",
+          "kind": "component",
+          "line": 45,
+          "endLine": 282,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "8sb-s8g55d"
+    },
+    {
+      "path": "frontend/components/AdvisorPanel.tsx",
+      "label": "AdvisorPanel.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`AdvisorPanel.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo AdvisorPanel, ask, handleSubmit và 2 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "ChatMessage",
+          "kind": "type",
+          "line": 11,
+          "endLine": 16,
+          "calls": []
+        },
+        {
+          "name": "AdvisorPanelProps",
+          "kind": "type",
+          "line": 17,
+          "endLine": 20,
+          "calls": []
+        },
+        {
+          "name": "AdvisorPanel",
+          "kind": "component",
+          "line": 21,
+          "endLine": 38,
+          "calls": [
+            "ChatMessage",
+            "AdvisorPanelProps"
+          ]
+        },
+        {
+          "name": "ask",
+          "kind": "function",
+          "line": 39,
+          "endLine": 65,
+          "calls": [
+            "ChatMessage"
+          ]
+        },
+        {
+          "name": "handleSubmit",
+          "kind": "function",
+          "line": 66,
+          "endLine": 163,
+          "calls": [
+            "ask"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "3wz-1y0msk5"
+    },
+    {
+      "path": "frontend/components/AnimatedSection.tsx",
+      "label": "AnimatedSection.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`AnimatedSection.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo AnimatedSection, AnimatedSectionProps.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "AnimatedSectionProps",
+          "kind": "type",
+          "line": 5,
+          "endLine": 10,
+          "calls": []
+        },
+        {
+          "name": "AnimatedSection",
+          "kind": "component",
+          "line": 11,
+          "endLine": 29,
+          "calls": [
+            "AnimatedSectionProps"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "gl-1avd20g"
+    },
+    {
+      "path": "frontend/components/AppFrame.tsx",
+      "label": "AppFrame.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`AppFrame.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo AppFrame, AppFrameProps.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "AppFrameProps",
+          "kind": "type",
+          "line": 22,
+          "endLine": 42,
+          "calls": []
+        },
+        {
+          "name": "AppFrame",
+          "kind": "component",
+          "line": 43,
+          "endLine": 185,
+          "calls": [
+            "AppFrameProps"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "5nl-jq0cah"
+    },
+    {
+      "path": "frontend/components/CharacterLessonMode.tsx",
+      "label": "CharacterLessonMode.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`CharacterLessonMode.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo CharacterLessonMode, startApproach, handleAnswer và 3 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "Phase",
+          "kind": "type",
+          "line": 14,
+          "endLine": 22,
+          "calls": []
+        },
+        {
+          "name": "CharacterLessonModeProps",
+          "kind": "type",
+          "line": 23,
+          "endLine": 27,
+          "calls": []
+        },
+        {
+          "name": "CharacterLessonMode",
+          "kind": "component",
+          "line": 28,
+          "endLine": 72,
+          "calls": [
+            "Phase",
+            "CharacterLessonModeProps",
+            "startApproach"
+          ]
+        },
+        {
+          "name": "startApproach",
+          "kind": "function",
+          "line": 73,
+          "endLine": 94,
+          "calls": []
+        },
+        {
+          "name": "handleAnswer",
+          "kind": "function",
+          "line": 95,
+          "endLine": 129,
+          "calls": [
+            "startApproach"
+          ]
+        },
+        {
+          "name": "handleRestart",
+          "kind": "function",
+          "line": 130,
+          "endLine": 386,
+          "calls": [
+            "handleAnswer"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "bdz-1w9ee55"
+    },
+    {
+      "path": "frontend/components/CharacterMascot.tsx",
+      "label": "CharacterMascot.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`CharacterMascot.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo Face, Helmet, CharacterMascot và 3 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "Props",
+          "kind": "type",
+          "line": 6,
+          "endLine": 43,
+          "calls": []
+        },
+        {
+          "name": "Expr",
+          "kind": "type",
+          "line": 44,
+          "endLine": 45,
+          "calls": []
+        },
+        {
+          "name": "getExpr",
+          "kind": "function",
+          "line": 46,
+          "endLine": 58,
+          "calls": [
+            "Expr"
+          ]
+        },
+        {
+          "name": "Face",
+          "kind": "component",
+          "line": 59,
+          "endLine": 147,
+          "calls": [
+            "Expr"
+          ]
+        },
+        {
+          "name": "Helmet",
+          "kind": "component",
+          "line": 148,
+          "endLine": 165,
+          "calls": []
+        },
+        {
+          "name": "CharacterMascot",
+          "kind": "component",
+          "line": 166,
+          "endLine": 577,
+          "calls": [
+            "Props",
+            "getExpr",
+            "Face",
+            "Helmet"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "hhj-1ossqax"
+    },
+    {
+      "path": "frontend/components/GameIcon.tsx",
+      "label": "GameIcon.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`GameIcon.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo GameIcon, GameIconProps.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "GameIconProps",
+          "kind": "type",
+          "line": 12,
+          "endLine": 17,
+          "calls": []
+        },
+        {
+          "name": "GameIcon",
+          "kind": "component",
+          "line": 18,
+          "endLine": 30,
+          "calls": [
+            "GameIconProps"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "lq-vsfziy"
+    },
+    {
+      "path": "frontend/components/GamePrototype.tsx",
+      "label": "GamePrototype.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`GamePrototype.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo GamePrototype, choose, reset và 1 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "GamePrototypeProps",
+          "kind": "type",
+          "line": 8,
+          "endLine": 11,
+          "calls": []
+        },
+        {
+          "name": "GamePrototype",
+          "kind": "component",
+          "line": 12,
+          "endLine": 23,
+          "calls": [
+            "GamePrototypeProps"
+          ]
+        },
+        {
+          "name": "choose",
+          "kind": "function",
+          "line": 24,
+          "endLine": 47,
+          "calls": []
+        },
+        {
+          "name": "reset",
+          "kind": "function",
+          "line": 48,
+          "endLine": 185,
+          "calls": [
+            "choose"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "56h-kscklp"
+    },
+    {
+      "path": "frontend/components/GameRunner.tsx",
+      "label": "GameRunner.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`GameRunner.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo GameRunner, GameRunnerProps, Phase và 1 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "GameRunnerProps",
+          "kind": "type",
+          "line": 19,
+          "endLine": 22,
+          "calls": []
+        },
+        {
+          "name": "Phase",
+          "kind": "type",
+          "line": 23,
+          "endLine": 24,
+          "calls": []
+        },
+        {
+          "name": "ResultData",
+          "kind": "type",
+          "line": 25,
+          "endLine": 31,
+          "calls": []
+        },
+        {
+          "name": "GameRunner",
+          "kind": "component",
+          "line": 32,
+          "endLine": 217,
+          "calls": [
+            "GameRunnerProps",
+            "Phase",
+            "ResultData"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "5uv-12kjzmd"
+    },
+    {
+      "path": "frontend/components/PhaserTrafficLight.tsx",
+      "label": "PhaserTrafficLight.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`PhaserTrafficLight.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo PhaserTrafficLight, boot, PhaserTrafficLightProps.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "PhaserTrafficLightProps",
+          "kind": "type",
+          "line": 4,
+          "endLine": 9,
+          "calls": []
+        },
+        {
+          "name": "PhaserTrafficLight",
+          "kind": "component",
+          "line": 10,
+          "endLine": 24,
+          "calls": [
+            "PhaserTrafficLightProps"
+          ]
+        },
+        {
+          "name": "boot",
+          "kind": "function",
+          "line": 25,
+          "endLine": 105,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "2yn-n0hhm4"
+    },
+    {
+      "path": "frontend/components/QuestionPopup.tsx",
+      "label": "QuestionPopup.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`QuestionPopup.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo QuestionPopup, handleSelect, QuestionPopupProps.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "QuestionPopupProps",
+          "kind": "type",
+          "line": 6,
+          "endLine": 13,
+          "calls": []
+        },
+        {
+          "name": "QuestionPopup",
+          "kind": "component",
+          "line": 14,
+          "endLine": 24,
+          "calls": [
+            "QuestionPopupProps"
+          ]
+        },
+        {
+          "name": "handleSelect",
+          "kind": "function",
+          "line": 25,
+          "endLine": 195,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "5pt-1j7xyjz"
+    },
+    {
+      "path": "frontend/components/ResultScreen.tsx",
+      "label": "ResultScreen.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`ResultScreen.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo ResultScreen, ResultScreenProps.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "ResultScreenProps",
+          "kind": "type",
+          "line": 12,
+          "endLine": 19,
+          "calls": []
+        },
+        {
+          "name": "ResultScreen",
+          "kind": "component",
+          "line": 20,
+          "endLine": 108,
+          "calls": [
+            "ResultScreenProps"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "39s-1xks6oh"
+    },
+    {
+      "path": "frontend/components/StoryGame.tsx",
+      "label": "StoryGame.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`StoryGame.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo StoryGame, boot, StoryGameProps và 1 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "StoryGameProps",
+          "kind": "type",
+          "line": 7,
+          "endLine": 12,
+          "calls": []
+        },
+        {
+          "name": "Stage",
+          "kind": "type",
+          "line": 13,
+          "endLine": 16,
+          "calls": []
+        },
+        {
+          "name": "StoryGame",
+          "kind": "component",
+          "line": 17,
+          "endLine": 45,
+          "calls": [
+            "StoryGameProps",
+            "Stage"
+          ]
+        },
+        {
+          "name": "boot",
+          "kind": "function",
+          "line": 46,
+          "endLine": 276,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "8zw-19ebcl4"
+    },
+    {
+      "path": "frontend/components/StorySceneBg.tsx",
+      "label": "StorySceneBg.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`StorySceneBg.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo StorySceneBg, IntersectionScene, SidewalkScene và 4 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "StorySceneBgProps",
+          "kind": "type",
+          "line": 4,
+          "endLine": 10,
+          "calls": []
+        },
+        {
+          "name": "StorySceneBg",
+          "kind": "component",
+          "line": 11,
+          "endLine": 22,
+          "calls": [
+            "StorySceneBgProps",
+            "IntersectionScene",
+            "SidewalkScene",
+            "NeighborhoodScene",
+            "RoadWithSignsScene",
+            "SchoolZoneScene"
+          ]
+        },
+        {
+          "name": "IntersectionScene",
+          "kind": "component",
+          "line": 23,
+          "endLine": 124,
+          "calls": []
+        },
+        {
+          "name": "SidewalkScene",
+          "kind": "component",
+          "line": 125,
+          "endLine": 201,
+          "calls": []
+        },
+        {
+          "name": "NeighborhoodScene",
+          "kind": "component",
+          "line": 202,
+          "endLine": 284,
+          "calls": []
+        },
+        {
+          "name": "RoadWithSignsScene",
+          "kind": "component",
+          "line": 285,
+          "endLine": 361,
+          "calls": []
+        },
+        {
+          "name": "SchoolZoneScene",
+          "kind": "component",
+          "line": 362,
+          "endLine": 457,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "fa3-1dvojb8"
+    },
+    {
+      "path": "frontend/components/WelcomeModal.tsx",
+      "label": "WelcomeModal.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`WelcomeModal.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo WelcomeModal, handleSubmit.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "WelcomeModal",
+          "kind": "component",
+          "line": 19,
+          "endLine": 38,
+          "calls": []
+        },
+        {
+          "name": "handleSubmit",
+          "kind": "function",
+          "line": 39,
+          "endLine": 256,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "7kg-9381yc"
+    },
+    {
+      "path": "frontend/lib/api.ts",
+      "label": "api.ts",
+      "group": "frontend",
+      "layer": "api",
+      "summary": "`api.ts` là một tệp typescript cung cấp bề mặt API (route / handler / endpoint). Tệp khai báo ApiRequestError, request, register và 19 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "ApiError",
+          "kind": "type",
+          "line": 6,
+          "endLine": 11,
+          "calls": []
+        },
+        {
+          "name": "ApiRequestError",
+          "kind": "class",
+          "line": 12,
+          "endLine": 17,
+          "calls": []
+        },
+        {
+          "name": "constructor",
+          "kind": "method",
+          "line": 18,
+          "endLine": 25,
+          "calls": [
+            "ApiError",
+            "ApiRequestError"
+          ]
+        },
+        {
+          "name": "RequestOptions",
+          "kind": "type",
+          "line": 26,
+          "endLine": 32,
+          "calls": []
+        },
+        {
+          "name": "request",
+          "kind": "function",
+          "line": 33,
+          "endLine": 63,
+          "calls": [
+            "ApiError",
+            "ApiRequestError",
+            "RequestOptions"
+          ]
+        },
+        {
+          "name": "ApiUser",
+          "kind": "type",
+          "line": 64,
+          "endLine": 72,
+          "calls": []
+        },
+        {
+          "name": "ApiGame",
+          "kind": "type",
+          "line": 73,
+          "endLine": 84,
+          "calls": []
+        },
+        {
+          "name": "ApiLesson",
+          "kind": "type",
+          "line": 85,
+          "endLine": 92,
+          "calls": []
+        },
+        {
+          "name": "ApiBadge",
+          "kind": "type",
+          "line": 93,
+          "endLine": 99,
+          "calls": []
+        },
+        {
+          "name": "StartSessionResponse",
+          "kind": "type",
+          "line": 100,
+          "endLine": 106,
+          "calls": []
+        },
+        {
+          "name": "CompleteSessionResponse",
+          "kind": "type",
+          "line": 107,
+          "endLine": 123,
+          "calls": [
+            "ApiLesson",
+            "ApiBadge"
+          ]
+        },
+        {
+          "name": "ProgressItem",
+          "kind": "type",
+          "line": 124,
+          "endLine": 143,
+          "calls": []
+        },
+        {
+          "name": "ProgressSummary",
+          "kind": "type",
+          "line": 144,
+          "endLine": 161,
+          "calls": []
+        },
+        {
+          "name": "register",
+          "kind": "function",
+          "line": 162,
+          "endLine": 173,
+          "calls": [
+            "request",
+            "ApiUser"
+          ]
+        },
+        {
+          "name": "login",
+          "kind": "function",
+          "line": 174,
+          "endLine": 180,
+          "calls": [
+            "request",
+            "ApiUser"
+          ]
+        },
+        {
+          "name": "logout",
+          "kind": "function",
+          "line": 181,
+          "endLine": 187,
+          "calls": [
+            "request"
+          ]
+        },
+        {
+          "name": "getCurrentUser",
+          "kind": "function",
+          "line": 188,
+          "endLine": 193,
+          "calls": [
+            "request",
+            "ApiUser"
+          ]
+        },
+        {
+          "name": "getGames",
+          "kind": "function",
+          "line": 194,
+          "endLine": 197,
+          "calls": [
+            "request",
+            "ApiGame"
+          ]
+        },
+        {
+          "name": "startSession",
+          "kind": "function",
+          "line": 198,
+          "endLine": 204,
+          "calls": [
+            "request",
+            "StartSessionResponse"
+          ]
+        },
+        {
+          "name": "completeSession",
+          "kind": "function",
+          "line": 205,
+          "endLine": 217,
+          "calls": [
+            "request",
+            "CompleteSessionResponse"
+          ]
+        },
+        {
+          "name": "getMyProgress",
+          "kind": "function",
+          "line": 218,
+          "endLine": 221,
+          "calls": [
+            "request",
+            "ProgressItem"
+          ]
+        },
+        {
+          "name": "getMyProgressSummary",
+          "kind": "function",
+          "line": 222,
+          "endLine": 230,
+          "calls": [
+            "request",
+            "ProgressSummary"
+          ]
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "4d9-19xzya5"
+    },
+    {
+      "path": "frontend/lib/auth-store.ts",
+      "label": "auth-store.ts",
+      "group": "frontend",
+      "layer": "data",
+      "summary": "`auth-store.ts` là một tệp typescript định nghĩa mô hình dữ liệu, schema hoặc truy cập lưu trữ. Tệp khai báo AuthState, login, register và 3 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "AuthState",
+          "kind": "type",
+          "line": 11,
+          "endLine": 26,
+          "calls": [
+            "login",
+            "register",
+            "logout",
+            "clearError"
+          ]
+        },
+        {
+          "name": "useAuthStore",
+          "kind": "constant",
+          "line": 27,
+          "endLine": 35,
+          "calls": [
+            "AuthState"
+          ]
+        },
+        {
+          "name": "login",
+          "kind": "method",
+          "line": 36,
+          "endLine": 51,
+          "calls": []
+        },
+        {
+          "name": "register",
+          "kind": "method",
+          "line": 52,
+          "endLine": 66,
+          "calls": []
+        },
+        {
+          "name": "logout",
+          "kind": "method",
+          "line": 67,
+          "endLine": 76,
+          "calls": []
+        },
+        {
+          "name": "clearError",
+          "kind": "method",
+          "line": 77,
+          "endLine": 87,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "20g-74f95e"
+    },
+    {
+      "path": "frontend/lib/character-store.ts",
+      "label": "character-store.ts",
+      "group": "frontend",
+      "layer": "data",
+      "summary": "`character-store.ts` là một tệp typescript định nghĩa mô hình dữ liệu, schema hoặc truy cập lưu trữ. Tệp khai báo CharacterStore, setCharacterName, resetOnboarding và 1 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "CharacterStore",
+          "kind": "type",
+          "line": 5,
+          "endLine": 13,
+          "calls": [
+            "setCharacterName",
+            "resetOnboarding"
+          ]
+        },
+        {
+          "name": "useCharacterStore",
+          "kind": "constant",
+          "line": 14,
+          "endLine": 20,
+          "calls": [
+            "CharacterStore"
+          ]
+        },
+        {
+          "name": "setCharacterName",
+          "kind": "method",
+          "line": 21,
+          "endLine": 24,
+          "calls": []
+        },
+        {
+          "name": "resetOnboarding",
+          "kind": "method",
+          "line": 25,
+          "endLine": 38,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "ow-1ym9igb"
+    },
+    {
+      "path": "frontend/lib/law-content.ts",
+      "label": "law-content.ts",
+      "group": "frontend",
+      "layer": "util",
+      "summary": "`law-content.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung. Tệp khai báo getLawTopic, ContentTier, LawSign và 4 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "ContentTier",
+          "kind": "type",
+          "line": 4,
+          "endLine": 5,
+          "calls": []
+        },
+        {
+          "name": "LawSign",
+          "kind": "type",
+          "line": 6,
+          "endLine": 11,
+          "calls": []
+        },
+        {
+          "name": "LawLesson",
+          "kind": "type",
+          "line": 12,
+          "endLine": 21,
+          "calls": [
+            "ContentTier"
+          ]
+        },
+        {
+          "name": "LawQuiz",
+          "kind": "type",
+          "line": 22,
+          "endLine": 28,
+          "calls": []
+        },
+        {
+          "name": "LawTopic",
+          "kind": "type",
+          "line": 29,
+          "endLine": 42,
+          "calls": [
+            "LawSign",
+            "LawLesson",
+            "LawQuiz"
+          ]
+        },
+        {
+          "name": "lawTopics",
+          "kind": "constant",
+          "line": 43,
+          "endLine": 259,
+          "calls": [
+            "LawTopic"
+          ]
+        },
+        {
+          "name": "getLawTopic",
+          "kind": "function",
+          "line": 260,
+          "endLine": 264,
+          "calls": [
+            "LawTopic",
+            "lawTopics"
+          ]
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "80t-1j3xsoa"
+    },
+    {
+      "path": "frontend/lib/mode-store.ts",
+      "label": "mode-store.ts",
+      "group": "frontend",
+      "layer": "data",
+      "summary": "`mode-store.ts` là một tệp typescript định nghĩa mô hình dữ liệu, schema hoặc truy cập lưu trữ. Tệp khai báo AppMode, ModeStore, setMode và 2 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "AppMode",
+          "kind": "type",
+          "line": 6,
+          "endLine": 7,
+          "calls": []
+        },
+        {
+          "name": "ModeStore",
+          "kind": "type",
+          "line": 8,
+          "endLine": 13,
+          "calls": [
+            "AppMode",
+            "setMode",
+            "clearMode"
+          ]
+        },
+        {
+          "name": "useModeStore",
+          "kind": "constant",
+          "line": 14,
+          "endLine": 18,
+          "calls": [
+            "ModeStore"
+          ]
+        },
+        {
+          "name": "setMode",
+          "kind": "method",
+          "line": 19,
+          "endLine": 21,
+          "calls": [
+            "AppMode"
+          ]
+        },
+        {
+          "name": "clearMode",
+          "kind": "method",
+          "line": 22,
+          "endLine": 32,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "hn-1x4dezi"
+    },
+    {
+      "path": "frontend/lib/store-content.ts",
+      "label": "store-content.ts",
+      "group": "frontend",
+      "layer": "data",
+      "summary": "`store-content.ts` là một tệp typescript định nghĩa mô hình dữ liệu, schema hoặc truy cập lưu trữ. Tệp khai báo getPlan, getBook, formatVnd và 4 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "Plan",
+          "kind": "type",
+          "line": 4,
+          "endLine": 16,
+          "calls": []
+        },
+        {
+          "name": "plans",
+          "kind": "constant",
+          "line": 17,
+          "endLine": 66,
+          "calls": [
+            "Plan"
+          ]
+        },
+        {
+          "name": "getPlan",
+          "kind": "function",
+          "line": 67,
+          "endLine": 70,
+          "calls": [
+            "Plan",
+            "plans"
+          ]
+        },
+        {
+          "name": "Book",
+          "kind": "type",
+          "line": 71,
+          "endLine": 80,
+          "calls": []
+        },
+        {
+          "name": "books",
+          "kind": "constant",
+          "line": 81,
+          "endLine": 110,
+          "calls": [
+            "Book"
+          ]
+        },
+        {
+          "name": "getBook",
+          "kind": "function",
+          "line": 111,
+          "endLine": 115,
+          "calls": [
+            "Book",
+            "books"
+          ]
+        },
+        {
+          "name": "formatVnd",
+          "kind": "function",
+          "line": 116,
+          "endLine": 121,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "26c-11devaa"
+    },
+    {
+      "path": "frontend/lib/subscription-store.ts",
+      "label": "subscription-store.ts",
+      "group": "frontend",
+      "layer": "data",
+      "summary": "`subscription-store.ts` là một tệp typescript định nghĩa mô hình dữ liệu, schema hoặc truy cập lưu trữ. Tệp khai báo PlanId, SubscriptionStore, setPlan và 6 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "PlanId",
+          "kind": "type",
+          "line": 6,
+          "endLine": 7,
+          "calls": []
+        },
+        {
+          "name": "SubscriptionStore",
+          "kind": "type",
+          "line": 8,
+          "endLine": 24,
+          "calls": [
+            "PlanId",
+            "setPlan",
+            "addToCart",
+            "removeFromCart",
+            "clearCart",
+            "checkout",
+            "hasBook"
+          ]
+        },
+        {
+          "name": "useSubscriptionStore",
+          "kind": "constant",
+          "line": 25,
+          "endLine": 32,
+          "calls": [
+            "SubscriptionStore"
+          ]
+        },
+        {
+          "name": "setPlan",
+          "kind": "method",
+          "line": 33,
+          "endLine": 36,
+          "calls": []
+        },
+        {
+          "name": "addToCart",
+          "kind": "method",
+          "line": 37,
+          "endLine": 43,
+          "calls": []
+        },
+        {
+          "name": "removeFromCart",
+          "kind": "method",
+          "line": 44,
+          "endLine": 47,
+          "calls": []
+        },
+        {
+          "name": "clearCart",
+          "kind": "method",
+          "line": 48,
+          "endLine": 51,
+          "calls": []
+        },
+        {
+          "name": "checkout",
+          "kind": "method",
+          "line": 52,
+          "endLine": 57,
+          "calls": []
+        },
+        {
+          "name": "hasBook",
+          "kind": "method",
+          "line": 58,
+          "endLine": 72,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "1a9-oaa0w0"
+    },
+    {
+      "path": "frontend/lib/traffic-content.ts",
+      "label": "traffic-content.ts",
+      "group": "frontend",
+      "layer": "util",
+      "summary": "`traffic-content.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung. Tệp khai báo getGameBySlug, normalizeVietnamese, getAdvisorReply và 13 ký hiệu khác.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "GameIconName",
+          "kind": "type",
+          "line": 1,
+          "endLine": 6,
+          "calls": []
+        },
+        {
+          "name": "TopicKey",
+          "kind": "type",
+          "line": 7,
+          "endLine": 13,
+          "calls": []
+        },
+        {
+          "name": "TrafficGame",
+          "kind": "type",
+          "line": 14,
+          "endLine": 37,
+          "calls": [
+            "GameIconName",
+            "TopicKey"
+          ]
+        },
+        {
+          "name": "QuestionOption",
+          "kind": "type",
+          "line": 38,
+          "endLine": 45,
+          "calls": []
+        },
+        {
+          "name": "StoryQuestion",
+          "kind": "type",
+          "line": 46,
+          "endLine": 54,
+          "calls": [
+            "QuestionOption",
+            "CharacterAction"
+          ]
+        },
+        {
+          "name": "CharacterAction",
+          "kind": "type",
+          "line": 55,
+          "endLine": 70,
+          "calls": []
+        },
+        {
+          "name": "SceneBg",
+          "kind": "type",
+          "line": 71,
+          "endLine": 77,
+          "calls": []
+        },
+        {
+          "name": "StoryScene",
+          "kind": "type",
+          "line": 78,
+          "endLine": 89,
+          "calls": [
+            "TopicKey",
+            "StoryQuestion",
+            "SceneBg"
+          ]
+        },
+        {
+          "name": "trafficGames",
+          "kind": "constant",
+          "line": 90,
+          "endLine": 202,
+          "calls": [
+            "TrafficGame"
+          ]
+        },
+        {
+          "name": "progressItems",
+          "kind": "constant",
+          "line": 203,
+          "endLine": 209,
+          "calls": [
+            "trafficGames"
+          ]
+        },
+        {
+          "name": "advisorQuickQuestions",
+          "kind": "constant",
+          "line": 210,
+          "endLine": 244,
+          "calls": []
+        },
+        {
+          "name": "getGameBySlug",
+          "kind": "function",
+          "line": 245,
+          "endLine": 248,
+          "calls": [
+            "trafficGames"
+          ]
+        },
+        {
+          "name": "normalizeVietnamese",
+          "kind": "function",
+          "line": 249,
+          "endLine": 257,
+          "calls": []
+        },
+        {
+          "name": "getAdvisorReply",
+          "kind": "function",
+          "line": 258,
+          "endLine": 271,
+          "calls": [
+            "normalizeVietnamese"
+          ]
+        },
+        {
+          "name": "storyScenes",
+          "kind": "constant",
+          "line": 272,
+          "endLine": 514,
+          "calls": [
+            "StoryScene"
+          ]
+        },
+        {
+          "name": "getStoryScene",
+          "kind": "function",
+          "line": 515,
+          "endLine": 519,
+          "calls": [
+            "TopicKey",
+            "StoryScene",
+            "storyScenes"
+          ]
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "hp7-y6603t"
+    },
+    {
+      "path": "frontend/types/phosphor-icons.d.ts",
+      "label": "phosphor-icons.d.ts",
+      "group": "frontend",
+      "layer": "util",
+      "summary": "Khai báo mở rộng module '@phosphor-icons/react', bổ sung thuộc tính className tùy chọn vào interface IconProps để hỗ trợ truyền class cho các icon.",
+      "summarySource": "llm",
+      "tags": [
+        "typescript",
+        "types",
+        "declaration",
+        "phosphor-icons"
+      ],
+      "symbols": [
+        {
+          "name": "IconProps",
+          "kind": "interface",
+          "line": 4,
+          "endLine": 8,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "3k-o2xdah"
+    },
+    {
+      "path": "shared/src/index.ts",
+      "label": "index.ts",
+      "group": "shared",
+      "layer": "util",
+      "summary": "`index.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "78-1h7i5hp"
+    },
+    {
+      "path": "backend/src/routes/auth.ts",
+      "label": "auth.ts",
+      "group": "backend",
+      "layer": "api",
+      "summary": "`auth.ts` là một tệp typescript cung cấp bề mặt API (route / handler / endpoint). Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "46a-n7rybt"
+    },
+    {
+      "path": "backend/src/routes/games.ts",
+      "label": "games.ts",
+      "group": "backend",
+      "layer": "api",
+      "summary": "`games.ts` là một tệp typescript cung cấp bề mặt API (route / handler / endpoint). Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "87h-x82n6p"
+    },
+    {
+      "path": "backend/src/routes/progress.ts",
+      "label": "progress.ts",
+      "group": "backend",
+      "layer": "api",
+      "summary": "`progress.ts` là một tệp typescript cung cấp bề mặt API (route / handler / endpoint). Tệp khai báo getUser, buildProgressList, buildProgressSummary. Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "getUser",
+          "kind": "function",
+          "line": 16,
+          "endLine": 19,
+          "calls": []
+        },
+        {
+          "name": "buildProgressList",
+          "kind": "function",
+          "line": 20,
+          "endLine": 64,
+          "calls": []
+        },
+        {
+          "name": "buildProgressSummary",
+          "kind": "function",
+          "line": 65,
+          "endLine": 259,
+          "calls": [
+            "getUser",
+            "buildProgressList"
+          ]
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "6ec-tsowrp"
+    },
+    {
+      "path": "backend/src/utils/auth.ts",
+      "label": "auth.ts",
+      "group": "backend",
+      "layer": "util",
+      "summary": "`auth.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung. Tệp khai báo generateToken, verifyToken, hashPassword và 4 ký hiệu khác. Được 3 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "JWTPayload",
+          "kind": "interface",
+          "line": 22,
+          "endLine": 28,
+          "calls": []
+        },
+        {
+          "name": "generateToken",
+          "kind": "function",
+          "line": 29,
+          "endLine": 35,
+          "calls": [
+            "JWTPayload"
+          ]
+        },
+        {
+          "name": "verifyToken",
+          "kind": "function",
+          "line": 36,
+          "endLine": 44,
+          "calls": [
+            "JWTPayload"
+          ]
+        },
+        {
+          "name": "hashPassword",
+          "kind": "function",
+          "line": 45,
+          "endLine": 50,
+          "calls": []
+        },
+        {
+          "name": "comparePassword",
+          "kind": "function",
+          "line": 51,
+          "endLine": 55,
+          "calls": []
+        },
+        {
+          "name": "authenticateToken",
+          "kind": "function",
+          "line": 56,
+          "endLine": 89,
+          "calls": [
+            "verifyToken"
+          ]
+        },
+        {
+          "name": "requireRole",
+          "kind": "function",
+          "line": 90,
+          "endLine": 116,
+          "calls": [
+            "JWTPayload"
+          ]
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 3,
+      "fingerprint": "2vr-1vn327h"
+    },
+    {
+      "path": "backend/src/utils/scoring.ts",
+      "label": "scoring.ts",
+      "group": "backend",
+      "layer": "util",
+      "summary": "`scoring.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung. Tệp khai báo calculateStars, calculateTrafficLightScore, calculateObservationScore và 7 ký hiệu khác. Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "ScoreResult",
+          "kind": "interface",
+          "line": 2,
+          "endLine": 14,
+          "calls": []
+        },
+        {
+          "name": "calculateStars",
+          "kind": "function",
+          "line": 15,
+          "endLine": 25,
+          "calls": []
+        },
+        {
+          "name": "calculateTrafficLightScore",
+          "kind": "function",
+          "line": 26,
+          "endLine": 57,
+          "calls": [
+            "ScoreResult",
+            "calculateStars"
+          ]
+        },
+        {
+          "name": "calculateObservationScore",
+          "kind": "function",
+          "line": 58,
+          "endLine": 89,
+          "calls": [
+            "ScoreResult",
+            "calculateStars"
+          ]
+        },
+        {
+          "name": "calculateHelmetScore",
+          "kind": "function",
+          "line": 90,
+          "endLine": 123,
+          "calls": [
+            "ScoreResult",
+            "calculateStars"
+          ]
+        },
+        {
+          "name": "calculateSignScore",
+          "kind": "function",
+          "line": 124,
+          "endLine": 157,
+          "calls": [
+            "ScoreResult",
+            "calculateStars"
+          ]
+        },
+        {
+          "name": "calculateRouteScore",
+          "kind": "function",
+          "line": 158,
+          "endLine": 190,
+          "calls": [
+            "ScoreResult",
+            "calculateStars"
+          ]
+        },
+        {
+          "name": "shouldUpdateBestScore",
+          "kind": "function",
+          "line": 191,
+          "endLine": 198,
+          "calls": []
+        },
+        {
+          "name": "calculateCumulativeScore",
+          "kind": "function",
+          "line": 199,
+          "endLine": 205,
+          "calls": []
+        },
+        {
+          "name": "checkBadgeCriteria",
+          "kind": "function",
+          "line": 206,
+          "endLine": 226,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "49j-fuoi2q"
+    },
+    {
+      "path": "backend/src/utils/validation.ts",
+      "label": "validation.ts",
+      "group": "backend",
+      "layer": "util",
+      "summary": "`validation.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung. Tệp khai báo validateChildFriendlyMessage, getChildFriendlyValidationError, validateData và 13 ký hiệu khác. Được 2 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "registerSchema",
+          "kind": "constant",
+          "line": 3,
+          "endLine": 15,
+          "calls": []
+        },
+        {
+          "name": "loginSchema",
+          "kind": "constant",
+          "line": 16,
+          "endLine": 21,
+          "calls": []
+        },
+        {
+          "name": "startGameSessionSchema",
+          "kind": "constant",
+          "line": 22,
+          "endLine": 25,
+          "calls": []
+        },
+        {
+          "name": "completeGameSessionSchema",
+          "kind": "constant",
+          "line": 26,
+          "endLine": 34,
+          "calls": []
+        },
+        {
+          "name": "createGameSchema",
+          "kind": "constant",
+          "line": 35,
+          "endLine": 43,
+          "calls": []
+        },
+        {
+          "name": "updateGameSchema",
+          "kind": "constant",
+          "line": 44,
+          "endLine": 45,
+          "calls": [
+            "createGameSchema"
+          ]
+        },
+        {
+          "name": "createLessonSchema",
+          "kind": "constant",
+          "line": 46,
+          "endLine": 55,
+          "calls": []
+        },
+        {
+          "name": "updateLessonSchema",
+          "kind": "constant",
+          "line": 56,
+          "endLine": 57,
+          "calls": [
+            "createLessonSchema"
+          ]
+        },
+        {
+          "name": "createTrafficSignSchema",
+          "kind": "constant",
+          "line": 58,
+          "endLine": 66,
+          "calls": []
+        },
+        {
+          "name": "updateTrafficSignSchema",
+          "kind": "constant",
+          "line": 67,
+          "endLine": 68,
+          "calls": [
+            "createTrafficSignSchema"
+          ]
+        },
+        {
+          "name": "createBadgeSchema",
+          "kind": "constant",
+          "line": 69,
+          "endLine": 78,
+          "calls": []
+        },
+        {
+          "name": "updateBadgeSchema",
+          "kind": "constant",
+          "line": 79,
+          "endLine": 97,
+          "calls": [
+            "createBadgeSchema"
+          ]
+        },
+        {
+          "name": "validateChildFriendlyMessage",
+          "kind": "function",
+          "line": 98,
+          "endLine": 102,
+          "calls": []
+        },
+        {
+          "name": "getChildFriendlyValidationError",
+          "kind": "function",
+          "line": 103,
+          "endLine": 114,
+          "calls": []
+        },
+        {
+          "name": "validateData",
+          "kind": "function",
+          "line": 115,
+          "endLine": 119,
+          "calls": []
+        },
+        {
+          "name": "validate",
+          "kind": "function",
+          "line": 120,
+          "endLine": 143,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 2,
+      "fingerprint": "3sm-x8g1it"
+    },
+    {
+      "path": "frontend/app/advisor/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "Trang Cố vấn (AdvisorPage) hiển thị các nguyên tắc trả lời thân thiện, an toàn cho trẻ và nhúng AdvisorPanel. Dùng motion cho hiệu ứng và các icon Phosphor. Phạm vi nội dung giới hạn ở chủ đề giao thông (đèn, qua đường, mũ bảo hiểm, biển báo).",
+      "summarySource": "llm",
+      "tags": [
+        "nextjs",
+        "client-component",
+        "advisor",
+        "chat"
+      ],
+      "symbols": [
+        {
+          "name": "AdvisorPage",
+          "kind": "component",
+          "line": 13,
+          "endLine": 89,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "2tl-1fzkr7c"
+    },
+    {
+      "path": "frontend/app/games/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`page.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo GamesPage.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "GamesPage",
+          "kind": "component",
+          "line": 9,
+          "endLine": 133,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "49j-gyii06"
+    },
+    {
+      "path": "frontend/app/kids/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`page.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo KidsHomePage.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "KidsHomePage",
+          "kind": "component",
+          "line": 23,
+          "endLine": 273,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "903-z7tijc"
+    },
+    {
+      "path": "frontend/app/learn/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "Trang danh sách các chủ đề học (LearnPage). Đọc lawTopics từ lib/law-content và kiểm tra gói đăng ký qua useSubscriptionStore để khóa nội dung Pro. Dùng motion để tạo hiệu ứng và Link để điều hướng tới từng chủ đề.",
+      "summarySource": "llm",
+      "tags": [
+        "nextjs",
+        "client-component",
+        "learn",
+        "subscription"
+      ],
+      "symbols": [
+        {
+          "name": "LearnPage",
+          "kind": "component",
+          "line": 8,
+          "endLine": 97,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "369-migf0l"
+    },
+    {
+      "path": "frontend/app/login/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "Trang đăng nhập (LoginForm) dùng useAuthStore cho login/register, trạng thái loading/error. Đọc query param 'next' qua useSearchParams để chuyển hướng sau đăng nhập, bọc trong Suspense và xử lý submit form.",
+      "summarySource": "llm",
+      "tags": [
+        "nextjs",
+        "client-component",
+        "auth",
+        "login"
+      ],
+      "symbols": [
+        {
+          "name": "LoginForm",
+          "kind": "component",
+          "line": 9,
+          "endLine": 20,
+          "calls": []
+        },
+        {
+          "name": "handleSubmit",
+          "kind": "function",
+          "line": 21,
+          "endLine": 171,
+          "calls": []
+        },
+        {
+          "name": "LoginPage",
+          "kind": "component",
+          "line": 172,
+          "endLine": 180,
+          "calls": [
+            "LoginForm"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "70x-18utg0v"
+    },
+    {
+      "path": "frontend/app/parent/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`page.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo ParentDashboardPage.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "ParentDashboardPage",
+          "kind": "component",
+          "line": 25,
+          "endLine": 178,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "5hz-4w4bm0"
+    },
+    {
+      "path": "frontend/app/pricing/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "Trang bảng giá (PricingPage) hiển thị danh sách plans và formatVnd, dùng useSubscriptionStore để lấy/đặt gói hiện tại. handleSubscribe và confirmCheckout xử lý luồng chọn gói với modal xác nhận (AnimatePresence).",
+      "summarySource": "llm",
+      "tags": [
+        "nextjs",
+        "client-component",
+        "pricing",
+        "subscription"
+      ],
+      "symbols": [
+        {
+          "name": "PricingPage",
+          "kind": "component",
+          "line": 8,
+          "endLine": 14,
+          "calls": []
+        },
+        {
+          "name": "handleSubscribe",
+          "kind": "function",
+          "line": 15,
+          "endLine": 23,
+          "calls": []
+        },
+        {
+          "name": "confirmCheckout",
+          "kind": "function",
+          "line": 24,
+          "endLine": 217,
+          "calls": [
+            "handleSubscribe"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "6oq-pn5gic"
+    },
+    {
+      "path": "frontend/app/progress/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "Trang Tiến độ (ProgressPage) tính tổng hợp từ progressItems (số hoàn thành, tổng sao, điểm trung bình) và hiển thị bằng component con StatCard. Dùng GameIcon và các icon Phosphor cùng hiệu ứng motion.",
+      "summarySource": "llm",
+      "tags": [
+        "nextjs",
+        "client-component",
+        "progress",
+        "stats"
+      ],
+      "symbols": [
+        {
+          "name": "ProgressPage",
+          "kind": "component",
+          "line": 23,
+          "endLine": 195,
+          "calls": [
+            "StatCard"
+          ]
+        },
+        {
+          "name": "StatCardProps",
+          "kind": "type",
+          "line": 196,
+          "endLine": 202,
+          "calls": []
+        },
+        {
+          "name": "StatCard",
+          "kind": "component",
+          "line": 203,
+          "endLine": 213,
+          "calls": [
+            "StatCardProps"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "66j-1k9k8z8"
+    },
+    {
+      "path": "frontend/app/store/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "data",
+      "summary": "`page.tsx` là một tệp typescriptreact định nghĩa mô hình dữ liệu, schema hoặc truy cập lưu trữ. Tệp khai báo StorePage, handleCheckout.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "StorePage",
+          "kind": "component",
+          "line": 9,
+          "endLine": 22,
+          "calls": []
+        },
+        {
+          "name": "handleCheckout",
+          "kind": "function",
+          "line": 23,
+          "endLine": 255,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "8ci-9k9qmw"
+    },
+    {
+      "path": "frontend/lib/phaser/StoryScene.ts",
+      "label": "StoryScene.ts",
+      "group": "frontend",
+      "layer": "util",
+      "summary": "Scene Phaser tương tác chung (StoryScene) dùng cho tất cả 5 mini game. Vẽ nền theo ngữ cảnh và nhân vật thân thiện (Bé An) thực hiện các hành động (đi, nhìn, dừng, ăn mừng) được điều khiển từ React thông qua cấu hình StorySceneInit.",
+      "summarySource": "llm",
+      "tags": [
+        "phaser",
+        "game",
+        "scene",
+        "story"
+      ],
+      "symbols": [
+        {
+          "name": "StorySceneInit",
+          "kind": "type",
+          "line": 3,
+          "endLine": 11,
+          "calls": []
+        },
+        {
+          "name": "StoryScene",
+          "kind": "class",
+          "line": 12,
+          "endLine": 26,
+          "calls": [
+            "StorySceneInit",
+            "celebrate"
+          ]
+        },
+        {
+          "name": "constructor",
+          "kind": "method",
+          "line": 27,
+          "endLine": 30,
+          "calls": [
+            "StoryScene"
+          ]
+        },
+        {
+          "name": "init",
+          "kind": "method",
+          "line": 31,
+          "endLine": 35,
+          "calls": [
+            "StorySceneInit"
+          ]
+        },
+        {
+          "name": "create",
+          "kind": "method",
+          "line": 36,
+          "endLine": 49,
+          "calls": [
+            "drawBackground",
+            "createCharacter",
+            "idleBob",
+            "createSpeechBubble",
+            "hideSpeech"
+          ]
+        },
+        {
+          "name": "drawBackground",
+          "kind": "method",
+          "line": 50,
+          "endLine": 74,
+          "calls": [
+            "drawIntersection",
+            "drawSidewalk",
+            "drawSchoolZone",
+            "drawRoadWithSigns",
+            "drawNeighborhood"
+          ]
+        },
+        {
+          "name": "drawGround",
+          "kind": "method",
+          "line": 75,
+          "endLine": 79,
+          "calls": []
+        },
+        {
+          "name": "drawCrosswalk",
+          "kind": "method",
+          "line": 80,
+          "endLine": 85,
+          "calls": []
+        },
+        {
+          "name": "drawIntersection",
+          "kind": "method",
+          "line": 86,
+          "endLine": 98,
+          "calls": [
+            "drawGround",
+            "drawCrosswalk",
+            "setLight"
+          ]
+        },
+        {
+          "name": "drawSidewalk",
+          "kind": "method",
+          "line": 99,
+          "endLine": 105,
+          "calls": [
+            "drawGround",
+            "drawCrosswalk"
+          ]
+        },
+        {
+          "name": "drawSchoolZone",
+          "kind": "method",
+          "line": 106,
+          "endLine": 119,
+          "calls": [
+            "drawGround",
+            "drawCrosswalk"
+          ]
+        },
+        {
+          "name": "drawRoadWithSigns",
+          "kind": "method",
+          "line": 120,
+          "endLine": 127,
+          "calls": [
+            "drawGround"
+          ]
+        },
+        {
+          "name": "drawNeighborhood",
+          "kind": "method",
+          "line": 128,
+          "endLine": 136,
+          "calls": [
+            "drawGround"
+          ]
+        },
+        {
+          "name": "setLight",
+          "kind": "method",
+          "line": 137,
+          "endLine": 144,
+          "calls": []
+        },
+        {
+          "name": "createCharacter",
+          "kind": "method",
+          "line": 145,
+          "endLine": 163,
+          "calls": []
+        },
+        {
+          "name": "idleBob",
+          "kind": "method",
+          "line": 164,
+          "endLine": 175,
+          "calls": []
+        },
+        {
+          "name": "createSpeechBubble",
+          "kind": "method",
+          "line": 176,
+          "endLine": 198,
+          "calls": []
+        },
+        {
+          "name": "say",
+          "kind": "method",
+          "line": 199,
+          "endLine": 210,
+          "calls": []
+        },
+        {
+          "name": "hideSpeech",
+          "kind": "method",
+          "line": 211,
+          "endLine": 215,
+          "calls": []
+        },
+        {
+          "name": "playAction",
+          "kind": "method",
+          "line": 216,
+          "endLine": 281,
+          "calls": [
+            "setLight",
+            "addHelmet",
+            "bounce",
+            "walkWobble",
+            "celebrate"
+          ]
+        },
+        {
+          "name": "addHelmet",
+          "kind": "method",
+          "line": 282,
+          "endLine": 289,
+          "calls": []
+        },
+        {
+          "name": "bounce",
+          "kind": "method",
+          "line": 290,
+          "endLine": 300,
+          "calls": []
+        },
+        {
+          "name": "walkWobble",
+          "kind": "method",
+          "line": 301,
+          "endLine": 312,
+          "calls": []
+        },
+        {
+          "name": "celebrate",
+          "kind": "method",
+          "line": 313,
+          "endLine": 347,
+          "calls": []
+        },
+        {
+          "name": "resetCharacter",
+          "kind": "method",
+          "line": 348,
+          "endLine": 353,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "a63-16zi0ok"
+    },
+    {
+      "path": "frontend/lib/phaser/TrafficLightScene.ts",
+      "label": "TrafficLightScene.ts",
+      "group": "frontend",
+      "layer": "util",
+      "summary": "Scene Phaser cho trò 'Đèn Xanh Qua Đường' (TrafficLightScene). Bé chờ đèn xanh rồi bấm qua đường: đúng +10, sai (đèn đỏ) -5, chạy qua TOTAL_ROUNDS vòng. Phát các sự kiện TrafficLightSceneEvents (onScore, onLightChange, onMessage, onFinish) và quản lý đổi đèn, di chuyển nhân vật.",
+      "summarySource": "llm",
+      "tags": [
+        "phaser",
+        "game",
+        "scene",
+        "traffic-light"
+      ],
+      "symbols": [
+        {
+          "name": "TrafficLightSceneEvents",
+          "kind": "type",
+          "line": 2,
+          "endLine": 8,
+          "calls": []
+        },
+        {
+          "name": "LightColor",
+          "kind": "type",
+          "line": 9,
+          "endLine": 14,
+          "calls": []
+        },
+        {
+          "name": "TrafficLightScene",
+          "kind": "class",
+          "line": 15,
+          "endLine": 29,
+          "calls": [
+            "TrafficLightSceneEvents",
+            "LightColor"
+          ]
+        },
+        {
+          "name": "constructor",
+          "kind": "method",
+          "line": 30,
+          "endLine": 33,
+          "calls": [
+            "TrafficLightScene"
+          ]
+        },
+        {
+          "name": "init",
+          "kind": "method",
+          "line": 34,
+          "endLine": 41,
+          "calls": [
+            "TrafficLightSceneEvents"
+          ]
+        },
+        {
+          "name": "create",
+          "kind": "method",
+          "line": 42,
+          "endLine": 83,
+          "calls": [
+            "createCharacter",
+            "setLight",
+            "scheduleNextLight",
+            "handleCross"
+          ]
+        },
+        {
+          "name": "createCharacter",
+          "kind": "method",
+          "line": 84,
+          "endLine": 121,
+          "calls": []
+        },
+        {
+          "name": "setLight",
+          "kind": "method",
+          "line": 122,
+          "endLine": 129,
+          "calls": [
+            "LightColor"
+          ]
+        },
+        {
+          "name": "scheduleNextLight",
+          "kind": "method",
+          "line": 130,
+          "endLine": 144,
+          "calls": [
+            "LightColor",
+            "setLight"
+          ]
+        },
+        {
+          "name": "handleCross",
+          "kind": "method",
+          "line": 145,
+          "endLine": 168,
+          "calls": [
+            "walkAcross"
+          ]
+        },
+        {
+          "name": "walkAcross",
+          "kind": "method",
+          "line": 169,
+          "endLine": 190,
+          "calls": [
+            "setLight",
+            "finish"
+          ]
+        },
+        {
+          "name": "finish",
+          "kind": "method",
+          "line": 191,
+          "endLine": 197,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 0,
+      "fingerprint": "5e5-vvk1mg"
+    },
+    {
+      "path": "shared/src/types/api.ts",
+      "label": "api.ts",
+      "group": "shared",
+      "layer": "api",
+      "summary": "`api.ts` là một tệp typescript cung cấp bề mặt API (route / handler / endpoint). Tệp khai báo ApiError, ApiResponse, PaginationParams và 1 ký hiệu khác. Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "ApiError",
+          "kind": "interface",
+          "line": 1,
+          "endLine": 5,
+          "calls": []
+        },
+        {
+          "name": "ApiResponse",
+          "kind": "interface",
+          "line": 6,
+          "endLine": 10,
+          "calls": [
+            "ApiError"
+          ]
+        },
+        {
+          "name": "PaginationParams",
+          "kind": "interface",
+          "line": 11,
+          "endLine": 15,
+          "calls": []
+        },
+        {
+          "name": "PaginatedResponse",
+          "kind": "interface",
+          "line": 16,
+          "endLine": 26,
+          "calls": []
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "cr-1gxtdu9"
+    },
+    {
+      "path": "shared/src/types/game.ts",
+      "label": "game.ts",
+      "group": "shared",
+      "layer": "util",
+      "summary": "`game.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung. Tệp khai báo MiniGame, GameSession, GameScore và 3 ký hiệu khác. Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "GameType",
+          "kind": "enum",
+          "line": 1,
+          "endLine": 7,
+          "calls": []
+        },
+        {
+          "name": "MiniGame",
+          "kind": "interface",
+          "line": 8,
+          "endLine": 19,
+          "calls": []
+        },
+        {
+          "name": "GameSession",
+          "kind": "interface",
+          "line": 20,
+          "endLine": 29,
+          "calls": []
+        },
+        {
+          "name": "GameScore",
+          "kind": "interface",
+          "line": 30,
+          "endLine": 40,
+          "calls": []
+        },
+        {
+          "name": "Lesson",
+          "kind": "interface",
+          "line": 41,
+          "endLine": 51,
+          "calls": []
+        },
+        {
+          "name": "GameResult",
+          "kind": "interface",
+          "line": 52,
+          "endLine": 58,
+          "calls": [
+            "GameSession",
+            "Lesson"
+          ]
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "xg-jklqdy"
+    },
+    {
+      "path": "shared/src/types/progress.ts",
+      "label": "progress.ts",
+      "group": "shared",
+      "layer": "util",
+      "summary": "`progress.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung. Tệp khai báo GameProgress, Badge, UserBadge và 1 ký hiệu khác. Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "GameProgress",
+          "kind": "interface",
+          "line": 1,
+          "endLine": 8,
+          "calls": []
+        },
+        {
+          "name": "Badge",
+          "kind": "interface",
+          "line": 9,
+          "endLine": 17,
+          "calls": []
+        },
+        {
+          "name": "UserBadge",
+          "kind": "interface",
+          "line": 18,
+          "endLine": 25,
+          "calls": [
+            "Badge"
+          ]
+        },
+        {
+          "name": "UserProgress",
+          "kind": "interface",
+          "line": 26,
+          "endLine": 33,
+          "calls": [
+            "GameProgress",
+            "Badge"
+          ]
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "is-p2n8q0"
+    },
+    {
+      "path": "shared/src/types/traffic-sign.ts",
+      "label": "traffic-sign.ts",
+      "group": "shared",
+      "layer": "util",
+      "summary": "`traffic-sign.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung. Tệp khai báo TrafficSign, SignQuestion. Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "TrafficSign",
+          "kind": "interface",
+          "line": 1,
+          "endLine": 11,
+          "calls": []
+        },
+        {
+          "name": "SignQuestion",
+          "kind": "interface",
+          "line": 12,
+          "endLine": 18,
+          "calls": [
+            "TrafficSign"
+          ]
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "aa-1rlyxp3"
+    },
+    {
+      "path": "shared/src/types/user.ts",
+      "label": "user.ts",
+      "group": "shared",
+      "layer": "util",
+      "summary": "`user.ts` là một tệp typescript cung cấp tiện ích / hàm hỗ trợ dùng chung. Tệp khai báo User, UserRegistration, UserLogin và 2 ký hiệu khác. Được 1 tệp khác import.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "Role",
+          "kind": "enum",
+          "line": 1,
+          "endLine": 5,
+          "calls": []
+        },
+        {
+          "name": "User",
+          "kind": "interface",
+          "line": 6,
+          "endLine": 14,
+          "calls": [
+            "Role"
+          ]
+        },
+        {
+          "name": "UserRegistration",
+          "kind": "interface",
+          "line": 15,
+          "endLine": 21,
+          "calls": [
+            "Role"
+          ]
+        },
+        {
+          "name": "UserLogin",
+          "kind": "interface",
+          "line": 22,
+          "endLine": 26,
+          "calls": []
+        },
+        {
+          "name": "AuthResponse",
+          "kind": "interface",
+          "line": 27,
+          "endLine": 32,
+          "calls": [
+            "User"
+          ]
+        }
+      ],
+      "language": "typescript",
+      "importedBy": 1,
+      "fingerprint": "f0-m60jbt"
+    },
+    {
+      "path": "frontend/app/games/[slug]/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`page.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo GameDetailPage, GameDetailPageProps.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "GameDetailPageProps",
+          "kind": "type",
+          "line": 10,
+          "endLine": 15,
+          "calls": []
+        },
+        {
+          "name": "GameDetailPage",
+          "kind": "component",
+          "line": 16,
+          "endLine": 152,
+          "calls": [
+            "GameDetailPageProps"
+          ]
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "487-1fyg9kn"
+    },
+    {
+      "path": "frontend/app/learn/[topic]/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "Trang chi tiết chủ đề học theo slug động (LearnTopicPage). Lấy nội dung bằng getLawTopic, hỗ trợ đốiượng người xem (Audience: kids/parent), hiển thị QuizSection và xử lý notFound khi chủ đề không tồn tại. Kiểm tra quyền truy cập theo gói qua useSubscriptionStore.",
+      "summarySource": "llm",
+      "tags": [
+        "nextjs",
+        "dynamic-route",
+        "quiz",
+        "learn"
+      ],
+      "symbols": [
+        {
+          "name": "Audience",
+          "kind": "type",
+          "line": 18,
+          "endLine": 19,
+          "calls": []
+        },
+        {
+          "name": "LearnTopicPage",
+          "kind": "component",
+          "line": 20,
+          "endLine": 172,
+          "calls": [
+            "Audience",
+            "QuizSection"
+          ]
+        },
+        {
+          "name": "QuizSection",
+          "kind": "component",
+          "line": 173,
+          "endLine": 242,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "6ou-ixh5j"
+    },
+    {
+      "path": "frontend/app/parent/progress/page.tsx",
+      "label": "page.tsx",
+      "group": "frontend",
+      "layer": "ui",
+      "summary": "`page.tsx` là một tệp typescriptreact kết xuất giao diện người dùng. Tệp khai báo ParentProgressPage.",
+      "summarySource": "fallback",
+      "tags": [],
+      "symbols": [
+        {
+          "name": "ParentProgressPage",
+          "kind": "component",
+          "line": 8,
+          "endLine": 120,
+          "calls": []
+        }
+      ],
+      "language": "typescriptreact",
+      "importedBy": 0,
+      "fingerprint": "3o1-17oxhzw"
+    }
+  ]
+}

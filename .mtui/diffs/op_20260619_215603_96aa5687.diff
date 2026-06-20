@@ -1,0 +1,9 @@
+@@ -22,7 +22,7 @@
+   icon: GameIconName;
+ };
+ 
+-const DEMO_CHILD_ID = "demo-child";
++const EXPLICIT_CHILD_ID_PARAM = "childId";
+ 
+ function enrichProgress(items: ProgressItem[]): UiProgressItem[] {
+   return items.map((item) => {

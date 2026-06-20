@@ -1,0 +1,23 @@
+@@ -111,11 +111,21 @@
+                 >
+                   {/* Option indicator */}
+                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-2xl">
+-                    {showResult && isCorrect ? "✅" : showResult && isSelected && !isCorrect ? "❌" : option.emoji}
++                    {showResult && isCorrect ? "✅" : showResult && isSelected && !isCorrect ? "⚠️" : option.emoji}
+                   </span>
+ 
+                   <span className="flex-1 text-sm leading-snug sm:text-base">
+                     {option.text}
++                    {showResult && isCorrect && (
++                      <span className="mt-1 block text-xs font-extrabold uppercase tracking-[0.12em] text-slate-600">
++                        Đáp án đúng
++                      </span>
++                    )}
++                    {showResult && isSelected && !isCorrect && (
++                      <span className="mt-1 block text-xs font-extrabold uppercase tracking-[0.12em] text-slate-600">
++                        Cần thử lại
++                      </span>
++                    )}
+                   </span>
+ 
+                   {/* Arrow indicator */}

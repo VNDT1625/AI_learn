@@ -1,0 +1,9 @@
+@@ -108,7 +108,7 @@
+   }
+ 
+   .glass-panel {
+-    @apply rounded-[28px] border border-white bg-white/78 shadow-2xl shadow-blue-900/8 backdrop-blur-2xl;
++    @apply rounded-[28px] border border-white bg-white/80 shadow-2xl shadow-blue-900/8 backdrop-blur-2xl;
+   }
+ 
+   .glass-panel-dark {

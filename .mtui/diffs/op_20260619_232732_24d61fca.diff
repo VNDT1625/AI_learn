@@ -1,0 +1,66 @@
+@@ -101,20 +101,52 @@
+ 
+   if (!user || !token) {
+     return (
+-      <main className="bg-slate-50">
++      <main className="overflow-hidden bg-slate-50">
+         <section className="section-shell page-band">
+-          <div className="surface-card mx-auto max-w-2xl p-8 text-center">
+-            <SignIn size={44} weight="duotone" className="mx-auto text-primary-green" />
+-            <h1 className="mt-4 text-3xl font-extrabold text-slate-950">
+-              Đăng nhập để xem tiến độ thật
+-            </h1>
+-            <p className="mt-3 text-base font-semibold leading-relaxed text-slate-600">
+-              Trang này đã được nối với API tiến độ. Hãy đăng nhập để xem điểm,
+-              sao, lượt chơi và huy hiệu được lưu trong cơ sở dữ liệu.
+-            </p>
+-            <Link href="/login?next=/progress" className="btn-primary mt-6">
+-              Đăng nhập
+-            </Link>
++          <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-500 via-sky-500 to-amber-400 p-1 shadow-2xl">
++            <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
++            <div className="absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-white/20 blur-2xl" />
++            <div className="relative rounded-[24px] bg-white/92 p-7 text-center backdrop-blur sm:p-10">
++              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[24px] bg-primary-green text-white shadow-xl shadow-green-600/20">
++                <ShieldStar size={42} weight="fill" />
++              </div>
++              <p className="mt-5 text-sm font-extrabold uppercase tracking-[0.18em] text-primary-green">
++                Sổ tiến độ của bé
++              </p>
++              <h1 className="mx-auto mt-3 max-w-2xl text-balance font-baloo text-[2.4rem] font-extrabold leading-tight text-slate-950 sm:text-[3.4rem]">
++                Lưu lại điểm, sao và huy hiệu sau mỗi trò chơi.
++              </h1>
++              <p className="mx-auto mt-4 max-w-2xl text-base font-semibold leading-relaxed text-slate-600">
++                Bé vẫn có thể học thử ngay. Khi đăng nhập, hệ thống sẽ ghi lại
++                kết quả chơi để phụ huynh theo dõi tiến bộ từng kỹ năng an toàn giao thông.
++              </p>
++
++              <div className="mt-7 grid gap-3 sm:grid-cols-3">
++                <div className="rounded-2xl border border-green-100 bg-green-50 p-4">
++                  <Star size={28} weight="fill" className="mx-auto text-primary-yellow" />
++                  <p className="mt-2 text-sm font-extrabold text-slate-700">Sao đạt được</p>
++                </div>
++                <div className="rounded-2xl border border-sky-100 bg-sky-50 p-4">
++                  <Trophy size={28} weight="fill" className="mx-auto text-sky-600" />
++                  <p className="mt-2 text-sm font-extrabold text-slate-700">Điểm cao nhất</p>
++                </div>
++                <div className="rounded-2xl border border-amber-100 bg-amber-50 p-4">
++                  <Medal size={28} weight="fill" className="mx-auto text-amber-500" />
++                  <p className="mt-2 text-sm font-extrabold text-slate-700">Huy hiệu mới</p>
++                </div>
++              </div>
++
++              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
++                <Link href="/login?next=/progress" className="btn-primary">
++                  <SignIn size={22} weight="bold" />
++                  Đăng nhập để lưu tiến độ
++                </Link>
++                <Link href="/games" className="btn-secondary">
++                  <GameController size={22} weight="bold" />
++                  Chơi thử trước
++                </Link>
++              </div>
++            </div>
+           </div>
+         </section>
+       </main>

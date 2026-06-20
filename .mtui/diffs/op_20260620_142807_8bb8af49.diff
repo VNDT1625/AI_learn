@@ -1,0 +1,9 @@
+@@ -79,7 +79,7 @@
+             )}
+ 
+             {lesson && (
+-                <div className="mt-6 rounded-card border border-sky-200 bg-sky-50 p-5">
++                <div className="campus-card mt-6">
+                     <p className="font-extrabold text-slate-950">{lesson.title}</p>
+                     <p className="mt-2 text-base font-semibold leading-relaxed text-slate-700">
+                         {lesson.content}

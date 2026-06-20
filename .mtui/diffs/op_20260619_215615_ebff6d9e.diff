@@ -1,0 +1,9 @@
+@@ -38,6 +38,8 @@
+ 
+ export default function ParentProgressPage() {
+   const { user, token } = useAuthStore();
++  const searchParams = useSearchParams();
++  const explicitChildId = searchParams.get(EXPLICIT_CHILD_ID_PARAM);
+   const [progress, setProgress] = useState<UiProgressItem[]>([]);
+   const [summary, setSummary] = useState<ProgressSummary | null>(null);
+   const [childName, setChildName] = useState<string | null>(null);

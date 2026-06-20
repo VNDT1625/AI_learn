@@ -1,0 +1,11 @@
+@@ -140,6 +140,10 @@
+           <h2 className="mt-3 text-h1 font-extrabold text-slate-950 sm:text-[2.4rem]">
+             Bạn là ai hôm nay?
+           </h2>
++          <p className="mx-auto mt-3 max-w-2xl text-base font-semibold leading-relaxed text-slate-600">
++            Bé có thể vào học thử ngay. Khi muốn lưu điểm, sao và huy hiệu,
++            hãy đăng nhập để phụ huynh theo dõi được tiến độ thật của con.
++          </p>
+         </div>
+ 
+         <div className="grid gap-6 md:grid-cols-2">

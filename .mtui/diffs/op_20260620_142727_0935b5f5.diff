@@ -1,0 +1,9 @@
+@@ -30,7 +30,7 @@
+             initial={{ opacity: 0, scale: 0.96 }}
+             animate={{ opacity: 1, scale: 1 }}
+             transition={{ duration: 0.4 }}
+-            className="surface-card p-6 sm:p-8"
++            className="glass-panel p-6 sm:p-8"
+         >
+             <div className="text-center">
+                 <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-primary-green">

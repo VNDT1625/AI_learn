@@ -1,0 +1,91 @@
+@@ -85,33 +85,63 @@
+ 
+         {/* Mode toggle */}
+         {storyScene && (
+-          <div className="mb-5 flex w-fit items-center gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
+-            <button
+-              type="button"
+-              id="btn-story-mode"
+-              onClick={() => setMode("story")}
+-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-extrabold transition-all ${
+-                mode === "story"
+-                  ? "text-white shadow-md"
+-                  : "text-slate-600 hover:text-slate-900"
+-              }`}
+-              style={mode === "story" ? { backgroundColor: game.accent } : {}}
+-            >
+-              <Sparkle size={18} weight={mode === "story" ? "fill" : "regular"} />
+-              Học cùng Bé An ✨
+-            </button>
+-            <button
+-              type="button"
+-              id="btn-classic-mode"
+-              onClick={() => setMode("classic")}
+-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-extrabold transition-all ${
+-                mode === "classic"
+-                  ? "bg-slate-800 text-white shadow-md"
+-                  : "text-slate-600 hover:text-slate-900"
+-              }`}
+-            >
+-              🎮 Chế độ game
+-            </button>
++          <div className="mb-6 rounded-[24px] border border-slate-200 bg-white p-3 shadow-sm">
++            <div className="mb-3 flex flex-wrap items-center justify-between gap-3 px-1">
++              <div>
++                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">
++                  Lộ trình chơi
++                </p>
++                <p className="mt-1 text-sm font-bold text-slate-600">
++                  Học tình huống trước, sau đó chơi để nhận sao và lưu tiến độ.
++                </p>
++              </div>
++              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-700">
++                2 bước
++              </span>
++            </div>
++            <div className="grid gap-2 sm:grid-cols-2">
++              <button
++                type="button"
++                id="btn-story-mode"
++                onClick={() => setMode("story")}
++                className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-extrabold transition-all ${
++                  mode === "story"
++                    ? "text-white shadow-md"
++                    : "bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
++                }`}
++                style={mode === "story" ? { backgroundColor: game.accent } : {}}
++              >
++                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20">
++                  <Sparkle size={20} weight={mode === "story" ? "fill" : "regular"} />
++                </span>
++                <span>
++                  <span className="block">Bước 1: Xem tình huống</span>
++                  <span className={`text-xs ${mode === "story" ? "text-white/85" : "text-slate-500"}`}>
++                    Học cùng Bé An ✨
++                  </span>
++                </span>
++              </button>
++              <button
++                type="button"
++                id="btn-classic-mode"
++                onClick={() => setMode("classic")}
++                className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-extrabold transition-all ${
++                  mode === "classic"
++                    ? "bg-slate-900 text-white shadow-md"
++                    : "bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
++                }`}
++              >
++                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20">
++                  <GameController size={20} weight="fill" />
++                </span>
++                <span>
++                  <span className="block">Bước 2: Chơi nhận sao</span>
++                  <span className={`text-xs ${mode === "classic" ? "text-white/85" : "text-slate-500"}`}>
++                    Đăng nhập để lưu điểm
++                  </span>
++                </span>
++              </button>
++            </div>
+           </div>
+         )}
+ 

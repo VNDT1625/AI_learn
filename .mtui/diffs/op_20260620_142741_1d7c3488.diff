@@ -1,0 +1,9 @@
+@@ -51,7 +51,7 @@
+                             <Star
+                                 size={56}
+                                 weight={index < stars ? "fill" : "bold"}
+-                                className={index < stars ? "text-primary-yellow" : "text-slate-300"}
++                                className={index < stars ? "text-slate-950" : "text-slate-300"}
+                             />
+                         </motion.span>
+                     ))}

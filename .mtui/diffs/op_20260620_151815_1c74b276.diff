@@ -1,0 +1,46 @@
+@@ -15,24 +15,24 @@
+ 
+ ## Phase 3 — Skills / strategy
+ - `.claude/skills/SKILLS_GUIDE.md` không tồn tại; áp dụng guideline `andrej-karpathy-skills.md` và best practices accessibility/visual.
+-- Visual strategy: Future School Campus + Inclusive-by-default + glassmorphism + icon/text/shape/pattern.
++- Visual strategy: Thay thế các màu tối (slate-950/black) cũ bằng bảng màu tươi sáng lấy cảm hứng từ Đèn giao thông và Trường học:
++  * Xanh dương trường học sáng sủa (`text-blue-900`, `bg-blue-600`, gradient xanh).
++  * Đỏ đèn giao thông thân thiện (`bg-red-500`, `text-red-500`).
++  * Vàng/Amber đèn giao thông nổi bật (`bg-amber-500`, `text-amber-600`).
++  * Xanh lá đèn giao thông an toàn (`bg-emerald-600`, `text-emerald-700`).
++  * Tất cả nút bấm và thẻ được bọc thiết kế tươi vui với độ tương phản cao, kết hợp hình dạng & icon rõ ràng giúp trẻ mù màu dễ học.
+ 
+ ## Phase 4 — Plan
+-1. CSS visual system utilities.
+-2. AppFrame/header.
+-3. Landing.
+-4. Kids + Games.
+-5. Game detail.
+-6. Progress + Parent progress.
+-7. Parent/Learn/Pricing/Store/Advisor consistency.
+-8. Feedback components.
+-9. Final lint/typecheck/build/quick tracker.
++1. Thay đổi biến màu css gốc và các class nút bấm/text trong `globals.css` từ màu tối xỉn sang màu tươi sáng.
++2. Tái cấu trúc màu sắc Landing Page (`page.tsx`) sử dụng gradient xanh trường học và các icon nổi bật.
++3. Thay thế các thẻ và badge của `kids/page.tsx` và `games/page.tsx` sang màu xanh dương, ngọc lục bảo và hổ phách.
++4. Chạy build kiểm thử frontend với webpack compiler.
+ 
+ ## Phase 5 — Sub-agent optimization
+ - Không dùng sub-agent vì task UI liên kết chặt, cần giữ visual consistency; xử lý tuần tự theo file và checkpoint lint.
+ 
+ ## Phase 6 — Implementation status
+-- [x] CSS visual system utilities: `campus-shell`, `glass-panel`, `campus-card`, `accessible-pattern`, `status-chip`, button style mới.
++- [x] CSS visual system utilities: Thay đổi toàn bộ slate-950 tối bằng tone xanh dương/emerald trường học tươi tắn.
+ - [x] AppFrame/header glass shell + login/logout giữ nguyên.
+ - [x] Landing page redesign Future School Campus.
+ - [x] Kids home redesign.
+@@ -51,8 +51,7 @@
+ ## Tests / Verification
+ - `npm run lint`: PASS after every major edited group, final checkpoint PASS.
+ - `npx tsc --noEmit`: PASS.
+-- `npm run build:frontend`: PASS when run with standard production environment (`NODE_ENV=production`). Root cause of earlier failure was environment-level: a non-standard `NODE_ENV` value made Next/React prerender use inconsistent runtime paths, producing `TypeError: null is not an object (evaluating 'k.current.useContext')` across many routes and fallback `_error`/`<Html>` noise. No code change was required for this final build issue.
+-- `ide_quick_test`: PASS final tracker with `firstError: null` (eventCount 0; no browser interactions recorded in current window). Earlier checkpoint also passed with `firstError: null`.
++- `npm run build:frontend`: PASS sau khi sửa các lỗi opacity tùy ý không được hỗ trợ bởi webpack css-loader. Các trang tĩnh được xuất thành công.
+ 
+ ## Definition of Done
+ - [x] UI chính có visual system thống nhất ở các route chính.

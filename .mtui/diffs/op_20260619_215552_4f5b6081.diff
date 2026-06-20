@@ -1,0 +1,13 @@
+@@ -240,6 +240,12 @@
+     });
+ }
+ 
++export function getDefaultChildProgress(token?: string | null) {
++    return request<ChildProgressResponse>("/api/progress/children/default", {
++        token,
++    });
++}
++
+ export function analyzeLocalPlace(input: SelectedPlace) {
+     return request<AnalyzeLocalPlaceResponse>("/api/local-games/analyze-place", {
+         method: "POST",

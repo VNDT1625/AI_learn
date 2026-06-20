@@ -1,0 +1,9 @@
+@@ -57,7 +57,7 @@
+             initial={{ opacity: 0, scale: 0.96 }}
+             animate={{ opacity: 1, scale: 1 }}
+             transition={{ duration: 0.5, delay: 0.1 }}
+-            className="surface-card overflow-hidden"
++            className="glass-panel overflow-hidden"
+           >
+             <div className="grid min-h-[640px] lg:grid-cols-[0.42fr_0.58fr]">
+               <div className="relative hidden overflow-hidden bg-sky-50 p-6 lg:block">

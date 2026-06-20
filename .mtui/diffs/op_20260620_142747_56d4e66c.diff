@@ -1,0 +1,9 @@
+@@ -59,7 +59,7 @@
+             </div>
+ 
+             {badges.length > 0 && (
+-                <div className="mt-6 rounded-card border border-secondary-purple/20 bg-secondary-purple/10 p-4">
++                <div className="campus-card mt-6 accessible-pattern">
+                     <div className="flex items-center gap-2 font-extrabold text-secondary-purple">
+                         <Medal size={22} weight="fill" />
+                         Huy hiệu mới

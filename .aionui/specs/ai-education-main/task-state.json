@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updatedAt": 1781848161760,
+  "tasks": [
+    {
+      "id": "t003-clarify-requirements",
+      "title": "Clarify requirements",
+      "status": "pending",
+      "sourceLine": 3,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t004-implement-changes",
+      "title": "Implement changes",
+      "status": "pending",
+      "sourceLine": 4,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t005-verify-behavior",
+      "title": "Verify behavior",
+      "status": "pending",
+      "sourceLine": 5,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    }
+  ]
+}

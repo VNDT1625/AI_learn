@@ -1,0 +1,9 @@
+@@ -33,7 +33,7 @@
+             className="glass-panel p-6 sm:p-8"
+         >
+             <div className="text-center">
+-                <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-primary-green">
++                <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-slate-500">
+                     Hoàn thành màn chơi
+                 </p>
+                 <h2 className="mt-2 text-h1 font-extrabold text-slate-950">

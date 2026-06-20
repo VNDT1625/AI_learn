@@ -1,0 +1,9 @@
+@@ -61,7 +61,7 @@
+           </button>
+         </div>
+ 
+-        <div className="mx-auto mb-10 max-w-2xl rounded-card border border-sky-200 bg-sky-50 px-5 py-3 text-center text-sm font-bold text-sky-700">
++        <div className="campus-card mx-auto mb-10 max-w-2xl text-center text-sm font-bold text-slate-700">
+           ℹ️ Bản demo trải nghiệm mua hàng — không thu phí thật.
+         </div>
+ 

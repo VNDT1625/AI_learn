@@ -1,0 +1,16 @@
+@@ -98,6 +98,15 @@
+                 Dành cho phụ huynh
+               </Link>
+             </div>
++
++            <div className="mt-6 grid max-w-xl gap-3 sm:grid-cols-2">
++              <div className="rounded-2xl border border-white/25 bg-white/15 p-4 text-sm font-bold text-white/95 backdrop-blur">
++                ✨ Bé học thử ngay, không cần tài khoản.
++              </div>
++              <div className="rounded-2xl border border-white/25 bg-white/15 p-4 text-sm font-bold text-white/95 backdrop-blur">
++                ⭐ Đăng nhập để lưu điểm, sao và huy hiệu.
++              </div>
++            </div>
+           </motion.div>
+ 
+           <motion.div

@@ -1,0 +1,33 @@
+@@ -133,24 +133,24 @@
+         </div>
+       </section>
+ 
+-      <section className="bg-slate-950 py-12 text-white lg:py-20">
++      <section className="bg-gradient-to-r from-blue-700 to-sky-650 py-12 text-white lg:py-20">
+         <div className="section-shell grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-center">
+           <AnimatedSection>
+-            <div className="campus-kicker border-white/15 bg-white/10 text-white"><ChartBar size={18} weight="fill" /> Sổ tiến độ</div>
+-            <h2 className="mt-4 text-balance text-[2.2rem] font-extrabold leading-tight sm:text-[3rem]">Phụ huynh nhìn thấy kỹ năng, không chỉ nhìn điểm số.</h2>
+-            <p className="mt-4 text-lg font-semibold leading-relaxed text-slate-300">Mỗi game có điểm, sao, huy hiệu và bài học rút ra. Trạng thái dùng icon + chữ để dễ nhận biết với mọi trẻ.</p>
++            <div className="campus-kicker border-white/20 bg-white/10 text-white"><ChartBar size={18} weight="fill" /> Sổ tiến độ</div>
++            <h2 className="mt-4 text-balance text-[2.2rem] font-extrabold leading-tight text-white sm:text-[3rem]">Phụ huynh nhìn thấy kỹ năng, không chỉ nhìn điểm số.</h2>
++            <p className="mt-4 text-lg font-semibold leading-relaxed text-blue-100">Mỗi game có điểm, sao, huy hiệu và bài học rút ra. Trạng thái dùng icon + chữ để dễ nhận biết với mọi trẻ.</p>
+           </AnimatedSection>
+           <div className="grid gap-3">
+             {progressItems.slice(0, 4).map((item) => (
+               <div key={item.game.slug} className="rounded-[22px] border border-white/10 bg-white/10 p-4 backdrop-blur-xl">
+                 <div className="mb-3 flex items-center justify-between gap-4">
+                   <div className="flex min-w-0 items-center gap-3">
+-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-slate-950"><GameIcon name={item.game.icon} size={24} /></span>
+-                    <div className="min-w-0"><p className="truncate font-extrabold">{item.game.title}</p><p className="text-sm font-bold text-slate-300">{item.score} điểm • {item.stars} sao</p></div>
++                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-blue-600"><GameIcon name={item.game.icon} size={24} /></span>
++                    <div className="min-w-0"><p className="truncate font-extrabold">{item.game.title}</p><p className="text-sm font-bold text-sky-100">{item.score} điểm • {item.stars} sao</p></div>
+                   </div>
+-                  <CheckCircle size={22} weight="fill" className="text-teal-200" />
++                  <CheckCircle size={22} weight="fill" className="text-emerald-300" />
+                 </div>
+-                <div className="h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-white" style={{ width: `${item.score}%` }} /></div>
++                <div className="h-2 overflow-hidden rounded-full bg-white/20"><div className="h-full rounded-full bg-white" style={{ width: `${item.score}%` }} /></div>
+               </div>
+             ))}
+           </div>

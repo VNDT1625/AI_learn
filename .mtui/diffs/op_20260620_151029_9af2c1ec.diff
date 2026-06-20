@@ -1,0 +1,30 @@
+@@ -48,10 +48,10 @@
+             <GraduationCap size={19} weight="fill" />
+             Trường học giao thông tương lai
+           </div>
+-          <h1 className="mt-6 text-balance font-baloo text-[3.1rem] font-extrabold leading-[0.95] text-slate-950 sm:text-[4.8rem] lg:text-[5.4rem]">
++          <h1 className="mt-6 text-balance font-baloo text-[3.1rem] font-extrabold leading-[0.95] text-blue-900 sm:text-[4.8rem] lg:text-[5.4rem]">
+             Học an toàn giao thông như một chuyến phiêu lưu đến trường.
+           </h1>
+-          <p className="mt-6 max-w-2xl text-lg font-bold leading-relaxed text-slate-650 sm:text-xl">
++          <p className="mt-6 max-w-2xl text-lg font-bold leading-relaxed text-slate-600 sm:text-xl">
+             Mini game, AI tư vấn và sổ tiến độ giúp trẻ hình thành thói quen an toàn mỗi ngày — giao diện mặc định thân thiện với trẻ mù màu bằng icon, chữ, hình dạng và độ tương phản rõ.
+           </p>
+ 
+@@ -68,12 +68,12 @@
+           </div>
+ 
+           <div className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-2">
+-            <div className="campus-card accessible-pattern">
+-              <p className="font-extrabold text-slate-950">✨ Học thử ngay</p>
++            <div className="campus-card accessible-pattern border-blue-200">
++              <p className="font-extrabold text-blue-800">✨ Học thử ngay</p>
+               <p className="mt-1 text-sm font-semibold text-slate-600">Không cần tài khoản để xem tình huống và khám phá bản đồ.</p>
+             </div>
+-            <div className="campus-card">
+-              <p className="font-extrabold text-slate-950">⭐ Lưu khi đăng nhập</p>
++            <div className="campus-card border-blue-200">
++              <p className="font-extrabold text-blue-800">⭐ Lưu khi đăng nhập</p>
+               <p className="mt-1 text-sm font-semibold text-slate-600">Điểm, sao, huy hiệu và tiến độ được lưu vào backend.</p>
+             </div>
+           </div>

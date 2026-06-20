@@ -1,0 +1,148 @@
+@@ -1,5 +1,6 @@
+ "use client";
+ 
++import { useEffect, useMemo, useState } from "react";
+ import Image from "next/image";
+ import Link from "next/link";
+ import { motion } from "motion/react";
+@@ -10,10 +11,13 @@
+   Crown,
+   Lightbulb,
+   ShoppingBag,
++  SignIn,
+   Star,
+   Trophy,
++  WifiSlash,
+ } from "@phosphor-icons/react";
+-import { progressItems } from "@/lib/traffic-content";
++import { ApiRequestError, getMyProgress, getMyProgressSummary, ProgressItem, ProgressSummary } from "@/lib/api";
++import { useAuthStore } from "@/lib/auth-store";
+ import { useSubscriptionStore } from "@/lib/subscription-store";
+ import { getPlan } from "@/lib/store-content";
+ 
+@@ -23,21 +27,72 @@
+   "Luôn làm gương: đội mũ bảo hiểm và dừng đèn đỏ khi chở con.",
+ ];
+ 
++const emptySummary: ProgressSummary = {
++  total_games: 0,
++  completed_games: 0,
++  total_stars: 0,
++  average_best_score: 0,
++  total_attempts: 0,
++  latest_played_at: null,
++  badges: [],
++};
++
+ export default function ParentDashboardPage() {
++  const { user, token } = useAuthStore();
+   const plan = useSubscriptionStore((s) => s.plan);
+   const currentPlan = getPlan(plan);
++  const [summary, setSummary] = useState<ProgressSummary>(emptySummary);
++  const [progress, setProgress] = useState<ProgressItem[]>([]);
++  const [loading, setLoading] = useState(false);
++  const [errorMsg, setErrorMsg] = useState<string | null>(null);
++
++  useEffect(() => {
++    if (!token) {
++      setSummary(emptySummary);
++      setProgress([]);
++      return;
++    }
++
++    let active = true;
++    setLoading(true);
++    setErrorMsg(null);
++
++    Promise.all([getMyProgressSummary(token), getMyProgress(token)])
++      .then(([summaryRes, progressRes]) => {
++        if (!active) return;
++        setSummary(summaryRes.summary);
++        setProgress(progressRes.progress);
++      })
++      .catch((err) => {
++        if (!active) return;
++        setErrorMsg(
++          err instanceof ApiRequestError
++            ? err.message
++            : "Chưa tải được dữ liệu tiến độ.",
++        );
++      })
++      .finally(() => {
++        if (active) setLoading(false);
++      });
+ 
+-  const completed = progressItems.filter((p) => p.completed).length;
+-  const totalStars = progressItems.reduce((sum, p) => sum + p.stars, 0);
+-  const avgScore = Math.round(
+-    progressItems.reduce((sum, p) => sum + p.score, 0) / progressItems.length,
+-  );
++    return () => {
++      active = false;
++    };
++  }, [token]);
+ 
+-  const stats = [
+-    { label: "Kỹ năng hoàn thành", value: `${completed}/${progressItems.length}`, icon: Trophy, accent: "#16a34a" },
+-    { label: "Tổng sao đạt được", value: `${totalStars}`, icon: Star, accent: "#f59e0b" },
+-    { label: "Điểm trung bình", value: `${avgScore}`, icon: ChartLineUp, accent: "#0284c7" },
+-  ];
++  const stats = useMemo(
++    () => [
++      {
++        label: "Kỹ năng hoàn thành",
++        value: `${summary.completed_games}/${summary.total_games || progress.length}`,
++        icon: Trophy,
++        accent: "#16a34a",
++      },
++      { label: "Tổng sao đạt được", value: `${summary.total_stars}`, icon: Star, accent: "#f59e0b" },
++      { label: "Điểm trung bình", value: `${summary.average_best_score}`, icon: ChartLineUp, accent: "#0284c7" },
++    ],
++    [progress.length, summary],
++  );
+ 
+   const quickLinks = [
+     { href: "/parent/progress", label: "Tiến độ của con", desc: "Xem chi tiết từng kỹ năng", icon: ChartLineUp, accent: "#0284c7" },
+@@ -71,9 +126,15 @@
+                 </span>
+                 .
+               </p>
++              {!user || !token ? (
++                <div className="mt-6 rounded-card border border-white/15 bg-white/10 p-4 text-sm font-semibold text-slate-100">
++                  <SignIn size={22} weight="duotone" className="mb-2 text-sky-200" />
++                  Đăng nhập để xem thống kê tiến độ thật từ backend.
++                </div>
++              ) : null}
+               <div className="mt-6 flex flex-wrap gap-3">
+-                <Link href="/parent/progress" className="btn-primary">
+-                  Xem tiến độ của con
++                <Link href={user && token ? "/parent/progress" : "/login?next=/parent"} className="btn-primary">
++                  {user && token ? "Xem tiến độ của con" : "Đăng nhập"}
+                   <ArrowRight size={20} weight="bold" />
+                 </Link>
+                 <Link
+@@ -99,6 +160,15 @@
+         </div>
+       </section>
+ 
++      {errorMsg ? (
++        <section className="section-shell pb-4">
++          <div className="flex items-start gap-3 rounded-card border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">
++            <WifiSlash size={22} weight="duotone" className="shrink-0" />
++            {errorMsg}
++          </div>
++        </section>
++      ) : null}
++
+       {/* Stats */}
+       <section className="section-shell pb-4">
+         <div className="grid gap-4 sm:grid-cols-3">
+@@ -114,7 +184,7 @@
+                 </span>
+                 <div>
+                   <p className="text-3xl font-extrabold text-slate-950">
+-                    {s.value}
++                    {loading ? "..." : s.value}
+                   </p>
+                   <p className="text-sm font-bold text-slate-500">{s.label}</p>
+                 </div>

@@ -1,0 +1,9 @@
+@@ -68,7 +68,7 @@
+                 }`}
+               >
+                 {plan.highlight && (
+-                  <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-primary-green px-4 py-1 text-xs font-extrabold text-white shadow-lg">
++                  <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-slate-950 px-4 py-1 text-xs font-extrabold text-white shadow-lg">
+                     <Sparkle size={14} weight="fill" />
+                     Phổ biến nhất
+                   </span>

@@ -1,0 +1,11 @@
+@@ -13,8 +13,8 @@
+ 
+ export default function AdvisorPage() {
+   return (
+-    <main className="bg-slate-50">
+-      <section className="section-shell page-band">
++    <main className="campus-shell">
++      <section className="section-shell py-12 lg:py-16">
+         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+           <motion.div
+             initial={{ opacity: 0, y: 22 }}

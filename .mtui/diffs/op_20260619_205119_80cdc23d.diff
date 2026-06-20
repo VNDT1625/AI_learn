@@ -1,0 +1,19 @@
+@@ -228,6 +228,18 @@
+     });
+ }
+ 
++export type ChildProgressResponse = {
++    child: Pick<ApiUser, "id" | "name" | "email" | "role">;
++    progress: ProgressItem[];
++    summary: ProgressSummary;
++};
++
++export function getChildProgress(childId: string, token?: string | null) {
++    return request<ChildProgressResponse>(`/api/progress/children/${childId}`, {
++        token,
++    });
++}
++
+ export function analyzeLocalPlace(input: SelectedPlace) {
+     return request<AnalyzeLocalPlaceResponse>("/api/local-games/analyze-place", {
+         method: "POST",

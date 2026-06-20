@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "updatedAt": 1781876306233,
+  "tasks": [
+    {
+      "id": "t005-1-tao-types-local-game",
+      "title": "1. Tạo types local game",
+      "status": "done",
+      "sourceLine": 5,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t010-2-tao-google-maps-utility",
+      "title": "2. Tạo Google Maps utility",
+      "status": "done",
+      "sourceLine": 10,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t015-3-tao-gemini-fallback-utility",
+      "title": "3. Tạo Gemini/fallback utility",
+      "status": "done",
+      "sourceLine": 15,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t020-4-tao-backend-route-local-games",
+      "title": "4. Tạo backend route local-games",
+      "status": "done",
+      "sourceLine": 20,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t025-5-gan-route-vao-backend-app",
+      "title": "5. Gắn route vào backend app",
+      "status": "done",
+      "sourceLine": 25,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t030-6-cap-nhat-env-example",
+      "title": "6. Cập nhật env example",
+      "status": "done",
+      "sourceLine": 30,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t035-7-tao-frontend-api-client",
+      "title": "7. Tạo frontend API client",
+      "status": "done",
+      "sourceLine": 35,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t040-8-tao-localgamescene",
+      "title": "8. Tạo LocalGameScene",
+      "status": "done",
+      "sourceLine": 40,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t045-9-tao-localgamebuilder",
+      "title": "9. Tạo LocalGameBuilder",
+      "status": "done",
+      "sourceLine": 45,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t050-10-tao-page-local-game",
+      "title": "10. Tạo page `/local-game`",
+      "status": "done",
+      "sourceLine": 50,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t054-11-gan-link-tu-games",
+      "title": "11. Gắn link từ `/games`",
+      "status": "done",
+      "sourceLine": 54,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t058-12-kiem-tra-build-type-co-ban",
+      "title": "12. Kiểm tra build/type cơ bản",
+      "status": "pending",
+      "sourceLine": 58,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t064-gui-anh-url-base64-vao-gemini-vision",
+      "title": "Gửi ảnh URL/base64 vào Gemini Vision.",
+      "status": "pending",
+      "sourceLine": 64,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t065-parse-json-nghiem-ngat",
+      "title": "Parse JSON nghiêm ngặt.",
+      "status": "pending",
+      "sourceLine": 65,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t066-safety-post-processing",
+      "title": "Safety post-processing.",
+      "status": "pending",
+      "sourceLine": 66,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t067-timeout-fallback",
+      "title": "Timeout + fallback.",
+      "status": "pending",
+      "sourceLine": 67,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t071-google-maps-js-picker",
+      "title": "Google Maps JS picker.",
+      "status": "pending",
+      "sourceLine": 71,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t072-place-autocomplete",
+      "title": "Place autocomplete.",
+      "status": "pending",
+      "sourceLine": 72,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t073-street-view-availability-check",
+      "title": "Street View availability check.",
+      "status": "pending",
+      "sourceLine": 73,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t074-better-map-preview",
+      "title": "Better map preview.",
+      "status": "pending",
+      "sourceLine": 74,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t078-cache-theo-placeid-rounded-lat-lng",
+      "title": "Cache theo placeId/rounded lat-lng.",
+      "status": "pending",
+      "sourceLine": 78,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t079-rate-limit",
+      "title": "Rate limit.",
+      "status": "pending",
+      "sourceLine": 79,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t080-async-job-queue",
+      "title": "Async job queue.",
+      "status": "pending",
+      "sourceLine": 80,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t081-db-persistence",
+      "title": "DB persistence.",
+      "status": "pending",
+      "sourceLine": 81,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t082-observability-logging",
+      "title": "Observability/logging.",
+      "status": "pending",
+      "sourceLine": 82,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    },
+    {
+      "id": "t083-load-performance-testing",
+      "title": "Load/performance testing.",
+      "status": "pending",
+      "sourceLine": 83,
+      "indent": 0,
+      "claimedBy": null,
+      "updatedAt": null,
+      "note": null
+    }
+  ]
+}

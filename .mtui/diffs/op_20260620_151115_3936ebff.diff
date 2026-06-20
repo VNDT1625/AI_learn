@@ -1,0 +1,22 @@
+@@ -35,7 +35,7 @@
+             <ShieldCheck size={18} weight="fill" />
+             Khuôn viên học tập của bé
+           </div>
+-          <h1 className="mt-6 text-balance font-baloo text-[3rem] font-extrabold leading-[0.96] text-slate-950 sm:text-[4.7rem] lg:text-[5.4rem]">
++          <h1 className="mt-6 text-balance font-baloo text-[3rem] font-extrabold leading-[0.96] text-blue-900 sm:text-[4.7rem] lg:text-[5.4rem]">
+             Hôm nay con sẽ đi học thật an toàn.
+           </h1>
+           <p className="mt-6 max-w-2xl text-xl font-bold leading-relaxed text-slate-600">
+@@ -57,9 +57,9 @@
+             {headlineStats.map((item) => {
+               const Icon = item.icon;
+               return (
+-                <div key={item.label} className="campus-card p-4 text-center">
+-                  <Icon size={27} weight="fill" className="mx-auto text-slate-950" />
+-                  <p className="mt-3 text-3xl font-extrabold text-slate-950">{item.value}</p>
++                <div key={item.label} className="campus-card p-4 text-center border-blue-100">
++                  <Icon size={27} weight="fill" className="mx-auto text-blue-600" />
++                  <p className="mt-3 text-3xl font-extrabold text-blue-900">{item.value}</p>
+                   <p className="text-sm font-extrabold text-slate-600">{item.label}</p>
+                   <p className="text-xs font-bold text-slate-400">{item.note}</p>
+                 </div>

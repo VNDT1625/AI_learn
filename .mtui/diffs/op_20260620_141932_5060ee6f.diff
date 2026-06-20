@@ -1,0 +1,15 @@
+@@ -84,11 +84,11 @@
+                 buttonClass +=
+                   "border-slate-200 bg-white text-slate-800 hover:border-[var(--accent)] hover:bg-[var(--accent-light)] hover:shadow-md hover:-translate-y-0.5 cursor-pointer";
+               } else if (isSelected && isCorrect) {
+-                buttonClass += "border-green-400 bg-green-50 text-green-800 scale-[1.02]";
++                buttonClass += "border-slate-950 bg-white text-slate-950 scale-[1.02] shadow-lg accessible-pattern";
+               } else if (isSelected && !isCorrect) {
+-                buttonClass += "border-red-400 bg-red-50 text-red-800 animate-shake";
++                buttonClass += "border-slate-950 bg-amber-50 text-slate-950 animate-shake";
+               } else if (!isSelected && isCorrect && showResult) {
+-                buttonClass += "border-green-400 bg-green-50 text-green-800";
++                buttonClass += "border-slate-950 bg-white text-slate-950 accessible-pattern";
+               } else {
+                 buttonClass += "border-slate-200 bg-slate-50 text-slate-400 opacity-60";
+               }

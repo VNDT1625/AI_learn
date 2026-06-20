@@ -1,0 +1,115 @@
+@@ -1,78 +1,53 @@
+ ---
+-name: ui-redesign-goal-all-status
+-description: Trạng thái phiên thiết kế lại UI production-grade
++name: complete-critical-features-status
++description: Trạng thái phiên hoàn thiện chức năng quan trọng Bé Vui Giao Thông
+ updated: 2026-06-20
+ ---
+ 
+-# GOAL-ALL Status — UI Redesign Production Grade
++# GOAL Status — Hoàn thiện chức năng quan trọng tới 99–100%
+ 
+ ## Phase 1 — Phân tích query
+-- Mục tiêu: redesign toàn diện Future School Campus, glassmorphism, CSS 3D nhẹ, accessible-by-default cho trẻ mù màu, giữ chức năng cũ.
+-- Ràng buộc: không hỏi lại, không commit/push, không xóa hàng loạt, bám stack thực tế Next.js + Tailwind + motion/react + Phosphor.
++- Mục tiêu chính: hoàn thiện các phần quan trọng nhất của dự án tới mức tiệm cận 100%, sau đó tiếp tục với phần ít quan trọng hơn.
++- Ràng buộc: tự chạy vòng lặp làm → kiểm tra → sửa → phát triển tiếp; không hỏi lại; không commit/push; không xóa dữ liệu hàng loạt; không đụng production; trả lời tiếng Việt; cập nhật trạng thái theo task.
++- Stack thực tế của repo: Next.js 14 App Router + Tailwind + motion/react + Phosphor ở frontend; Express + Prisma + SQLite ở backend. Ghi nhận ràng buộc Arco/UnoCSS/i18n trong prompt không khớp repo này, nên áp dụng tương đương theo stack thực tế để tránh thêm framework sai.
++- Definition of Done tự suy ra:
++  - [ ] Build frontend/backend/root PASS ổn định.
++  - [ ] Backend auth/games/progress routes được kiểm thử tự động hoặc script smoke test.
++  - [ ] Frontend route chính compile/typecheck/lint sạch.
++  - [ ] Luồng game quan trọng có thể start/complete session và lưu tiến độ.
++  - [ ] Game modes quan trọng không chỉ là placeholder; tối thiểu có template tương tác đủ cho 5 game.
++  - [ ] Parent dashboard/progress hiển thị dữ liệu thật hoặc fallback an toàn.
++  - [ ] Có test/smoke script hoặc kiểm chứng lặp lại được cho phần quan trọng.
+ 
+ ## Phase 2 — Data
+-- Đã chạy `mtui --json map intent` và đọc các file chính bằng IDE tools: globals, layout, AppFrame, landing, kids, games, game detail, progress, parent, parent progress, learn, pricing, store, advisor, QuestionPopup, ResultScreen.
++- Đã chạy `mtui --json map intent` theo yêu cầu. Lần đầu sai cú pháp do shell tách dấu cách; lần sau chạy qua PowerShell không lỗi nhưng stdout rỗng.
++- Đã dùng IDE context/map/info để xác định file trọng tâm: `backend/src/routes/auth.ts`, `backend/src/routes/games.ts`, `backend/src/routes/progress.ts`, `frontend/lib/api.ts`, `frontend/app/games/[slug]/page.tsx`, `frontend/app/parent/page.tsx`, `frontend/app/parent/progress/page.tsx`, seed/schema.
+ 
+-## Phase 3 — Skills / strategy
+-- `.claude/skills/SKILLS_GUIDE.md` không tồn tại; áp dụng guideline `andrej-karpathy-skills.md` và best practices accessibility/visual.
+-- Visual strategy: Thay thế các màu tối (slate-950/black) cũ bằng bảng màu tươi sáng lấy cảm hứng từ Đèn giao thông và Trường học:
+-  * Xanh dương trường học sáng sủa (`text-blue-900`, `bg-blue-600`, gradient xanh).
+-  * Đỏ đèn giao thông thân thiện (`bg-red-500`, `text-red-500`).
+-  * Vàng/Amber đèn giao thông nổi bật (`bg-amber-500`, `text-amber-600`).
+-  * Xanh lá đèn giao thông an toàn (`bg-emerald-600`, `text-emerald-700`).
+-  * Tất cả nút bấm và thẻ được bọc thiết kế tươi vui với độ tương phản cao, kết hợp hình dạng & icon rõ ràng giúp trẻ mù màu dễ học.
++## Phase 3 — Skills / bổ sung năng lực
++- `.claude/skills/SKILLS_GUIDE.md` không tồn tại trong repo; không kích hoạt được skill ngoài. Announce at start: dùng systematic-debugging + repo-intelligence + smoke-test-first theo tool hiện có.
++- Quyết định: ưu tiên ổn định build/API/progress/game loop trước UI polish vì ảnh hưởng trực tiếp demo và bàn giao.
+ 
+ ## Phase 4 — Plan
+-1. Thay đổi biến màu css gốc và các class nút bấm/text trong `globals.css` từ màu tối xỉn sang màu tươi sáng.
+-2. Tái cấu trúc màu sắc Landing Page (`page.tsx`) sử dụng gradient xanh trường học và các icon nổi bật.
+-3. Thay thế các thẻ và badge của `kids/page.tsx` và `games/page.tsx` sang màu xanh dương, ngọc lục bảo và hổ phách.
+-4. Chạy build kiểm thử frontend với webpack compiler.
++1. [ ] Kiểm tra schema/seed/routes backend và tạo smoke test khép kín cho auth → games → start session → complete session → progress.
++2. [ ] Sửa lỗi API/backend nếu smoke fail; chạy typecheck/build backend.
++3. [ ] Kiểm tra frontend API client và game detail save-progress flow; sửa nếu mismatch response/schema.
++4. [ ] Hoàn thiện 5 game templates quan trọng ở frontend nếu còn placeholder.
++5. [ ] Kiểm tra parent dashboard/progress với dữ liệu thật/fallback.
++6. [ ] Chạy lint/typecheck/build/test final; ghi kết quả.
+ 
+ ## Phase 5 — Sub-agent optimization
+-- Không dùng sub-agent vì task UI liên kết chặt, cần giữ visual consistency; xử lý tuần tự theo file và checkpoint lint.
++- Chưa dùng sub-agent/team vì user yêu cầu bắt đầu ngay, repo nhỏ (69 files), và các điểm quan trọng phụ thuộc chung API/schema. Xử lý tuần tự để giảm rủi ro clobber.
+ 
+ ## Phase 6 — Implementation status
+-- [x] CSS visual system utilities: Thay đổi toàn bộ slate-950 tối bằng tone xanh dương/emerald trường học tươi tắn.
+-- [x] AppFrame/header glass shell + login/logout giữ nguyên.
+-- [x] Landing page redesign Future School Campus.
+-- [x] Kids home redesign.
+-- [x] Games map redesign.
+-- [x] Game detail mission briefing redesign.
+-- [x] Progress passport redesign.
+-- [x] Parent progress redesign.
+-- [x] QuestionPopup accessible feedback polish.
+-- [x] Learn page visual consistency.
+-- [x] Pricing page partial visual consistency.
+-- [x] Store page partial visual consistency.
+-- [x] Parent page partial visual consistency.
+-- [x] Advisor page visual consistency.
+-- [x] ResultScreen visual consistency.
++- [ ] Backend smoke coverage.
++- [ ] Backend fixes.
++- [ ] Frontend API/game flow fixes.
++- [ ] Five game templates.
++- [ ] Parent dashboard/progress fixes.
++- [ ] Final verification.
+ 
+-## Tests / Verification
+-- `npm run lint`: PASS after every major edited group, final checkpoint PASS.
+-- `npx tsc --noEmit`: PASS.
+-- `npm run build:frontend`: PASS sau khi sửa các lỗi opacity tùy ý không được hỗ trợ bởi webpack css-loader. Các trang tĩnh được xuất thành công.
++## Phase 7/8 — Test log
++- Đang bắt đầu checkpoint đầu tiên.
+ 
+-## Definition of Done
+-- [x] UI chính có visual system thống nhất ở các route chính.
+-- [x] Accessibility color-blind-safe được áp dụng ở UI chính: icon, chữ, hình dạng, pattern và tương phản; không chỉ màu.
+-- [x] Chức năng cũ được giữ nguyên trong các file đã sửa.
+-- [x] Lint sạch.
+-- [x] Typecheck sạch.
+-- [x] Build frontend sạch với `NODE_ENV=production`.
+-- [x] Quick tracker final không phát hiện lỗi runtime.
+-
+-## Task board
+-- [x] Phase 2: Data.
+-- [x] Phase 3: Skills/strategy.
+-- [x] Phase 4: Planning.
+-- [x] Phase 5: Optimization.
+-- [x] Phase 6A: CSS utilities.
+-- [x] Phase 6B: AppFrame/header.
+-- [x] Phase 6C: Landing.
+-- [x] Phase 6D: Kids + Games.
+-- [x] Phase 6E: Game detail.
+-- [x] Phase 6F: Progress + Parent progress.
+-- [x] Phase 6G: Parent/Learn/Pricing/Store/Advisor consistency.
+-- [x] Phase 6H: Feedback components.
+-- [x] Phase 7/8: Final lint/typecheck/build/quick tracker.
++## Phase 9 — Error log / root cause
++- Chưa có lỗi mới trong vòng hiện tại.

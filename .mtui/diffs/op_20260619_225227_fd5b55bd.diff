@@ -1,0 +1,41 @@
+@@ -294,6 +294,40 @@
+     );
+ }
+ 
++export type ApiTrafficSign = {
++    id: string;
++    name: string;
++    meaning: string;
++    image_url: string;
++    category: string;
++    explanation_for_kids: string;
++    related_game_id: string | null;
++    created_at: string;
++    updated_at: string;
++    related_game?: Pick<ApiGame, "id" | "title" | "topic"> | null;
++};
++
++export type TrafficSignQuestion = {
++    id: string;
++    prompt: string;
++    sign: Pick<ApiTrafficSign, "id" | "name" | "image_url" | "category">;
++    options: Array<Pick<ApiTrafficSign, "id" | "name" | "meaning" | "image_url">>;
++    correct_option_id: string;
++    explanation_for_kids: string;
++};
++
++export function getTrafficSigns(input: { category?: string; gameId?: string } = {}) {
++    const params = new URLSearchParams();
++    if (input.category) params.set("category", input.category);
++    if (input.gameId) params.set("gameId", input.gameId);
++    const query = params.toString();
++    return request<{ traffic_signs: ApiTrafficSign[] }>(`/api/traffic-signs${query ? `?${query}` : ""}`);
++}
++
++export function getTrafficSignQuestions(limit = 5) {
++    return request<{ questions: TrafficSignQuestion[] }>(`/api/traffic-signs/questions?limit=${limit}`);
++}
++
+ export function analyzeLocalPlace(input: SelectedPlace) {
+     return request<AnalyzeLocalPlaceResponse>("/api/local-games/analyze-place", {
+         method: "POST",

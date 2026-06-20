@@ -1,0 +1,28 @@
+@@ -54,24 +54,9 @@
+     setErrorMsg(null);
+ 
+     const load = user.role === "GUARDIAN" || user.role === "ADMIN"
+-      ? getChildProgress(DEMO_CHILD_ID, token)
+-          .catch(async () => {
+-            // Seed cũ chưa có quan hệ phụ huynh-con, nên fallback sang tiến độ của tài khoản hiện tại.
+-            const [progressRes, summaryRes] = await Promise.all([
+-              getMyProgress(token),
+-              getMyProgressSummary(token),
+-            ]);
+-            return {
+-              child: {
+-                id: user.id,
+-                name: user.name,
+-                email: user.email,
+-                role: user.role,
+-              },
+-              progress: progressRes.progress,
+-              summary: summaryRes.summary,
+-            };
+-          })
++      ? explicitChildId
++          ? getChildProgress(explicitChildId, token)
++          : getDefaultChildProgress(token)
+       : Promise.all([getMyProgress(token), getMyProgressSummary(token)]).then(
+           ([progressRes, summaryRes]) => ({
+             child: {

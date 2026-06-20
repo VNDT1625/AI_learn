@@ -1,0 +1,8 @@
+@@ -70,6 +70,7 @@
+             auth: '/api/auth/*',
+             games: '/api/games/*',
+             localGames: '/api/local-games/*',
++            trafficSigns: '/api/traffic-signs/*',
+             progress: '/api/progress/*',
+             admin: '/api/admin/*'
+         }

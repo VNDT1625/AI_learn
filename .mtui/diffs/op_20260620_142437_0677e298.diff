@@ -1,0 +1,14 @@
+@@ -61,10 +61,10 @@
+                 initial={{ opacity: 0, y: 20 }}
+                 animate={{ opacity: 1, y: 0 }}
+                 transition={{ delay: index * 0.08 }}
+-                className={`relative flex flex-col rounded-[24px] border-2 bg-white p-8 shadow-sm transition ${
++                className={`relative flex flex-col rounded-[28px] border bg-white/82 p-8 shadow-xl shadow-slate-900/8 backdrop-blur-2xl transition ${
+                   plan.highlight
+-                    ? "border-primary-green shadow-xl lg:-translate-y-2"
+-                    : "border-slate-200"
++                    ? "border-slate-950 lg:-translate-y-2"
++                    : "border-white/70"
+                 }`}
+               >
+                 {plan.highlight && (

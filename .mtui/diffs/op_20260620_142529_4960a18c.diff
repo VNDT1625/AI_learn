@@ -1,0 +1,9 @@
+@@ -75,7 +75,7 @@
+                 initial={{ opacity: 0, y: 20 }}
+                 animate={{ opacity: 1, y: 0 }}
+                 transition={{ delay: index * 0.08 }}
+-                className="card flex flex-col overflow-hidden"
++                className="campus-card flex flex-col overflow-hidden"
+               >
+                 <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-card bg-slate-100">
+                   <Image

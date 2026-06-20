@@ -1,0 +1,23 @@
+@@ -36,7 +36,7 @@
+   });
+ }
+ 
+-export default function ParentProgressPage() {
++function ParentProgress() {
+   const { user, token } = useAuthStore();
+   const searchParams = useSearchParams();
+   const explicitChildId = searchParams.get(EXPLICIT_CHILD_ID_PARAM);
+@@ -248,3 +248,13 @@
+     </main>
+   );
+ }
++
++import { Suspense } from "react";
++
++export default function ParentProgressPage() {
++  return (
++    <Suspense fallback={<p className="text-center py-10 font-bold text-slate-500">Đang tải...</p>}>
++      <ParentProgress />
++    </Suspense>
++  );
++}

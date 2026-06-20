@@ -1,0 +1,29 @@
+@@ -39,20 +39,20 @@
+ @layer components {
+ 
+   .btn-primary {
+-    @apply inline-flex items-center justify-center gap-2 bg-primary-green text-white px-7 py-4 rounded-button font-extrabold;
++    @apply inline-flex items-center justify-center gap-2 bg-slate-950 text-white px-7 py-4 rounded-button font-extrabold;
+     @apply min-h-button min-w-button text-button;
+-    @apply shadow-lg shadow-primary-green/30;
+-    @apply transition-all duration-150 ease-out;
+-    @apply hover:translate-y-[-2px] hover:shadow-xl hover:shadow-primary-green/40;
++    @apply border border-white/20 shadow-lg shadow-slate-900/20;
++    @apply transition-all duration-200 ease-out;
++    @apply hover:translate-y-[-2px] hover:shadow-xl hover:shadow-slate-900/25;
+     @apply active:translate-y-0 active:shadow-md;
+   }
+ 
+   .btn-secondary {
+-    @apply inline-flex items-center justify-center gap-2 bg-white text-primary-green px-7 py-4 rounded-button font-extrabold;
++    @apply inline-flex items-center justify-center gap-2 bg-white/80 text-slate-900 px-7 py-4 rounded-button font-extrabold;
+     @apply min-h-button min-w-button text-button;
+-    @apply border border-primary-green/50;
+-    @apply transition-all duration-150 ease-out;
+-    @apply hover:bg-primary-green/10 hover:border-primary-green;
++    @apply border border-slate-200 shadow-sm backdrop-blur-xl;
++    @apply transition-all duration-200 ease-out;
++    @apply hover:translate-y-[-2px] hover:bg-white hover:shadow-lg;
+   }
+ 
+   .btn-icon {

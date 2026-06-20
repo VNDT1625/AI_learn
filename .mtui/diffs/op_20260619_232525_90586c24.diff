@@ -1,0 +1,8 @@
+@@ -47,6 +47,7 @@
+ export function AppFrame({ children }: AppFrameProps) {
+   const pathname = usePathname();
+   const [advisorOpen, setAdvisorOpen] = useState(false);
++  const { user, token, logout } = useAuthStore();
+   const characterName = useCharacterStore((s) => s.characterName);
+   const resetOnboarding = useCharacterStore((s) => s.resetOnboarding);
+ 

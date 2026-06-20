@@ -1,0 +1,8 @@
+@@ -80,6 +80,7 @@
+ app.use('/api/games', gamesRoutes);
+ app.use('/api/local-games', localGamesRoutes);
+ app.use('/api/progress', progressRoutes);
++app.use('/api/admin', adminRoutes);
+ 
+ // Error handling middleware
+ interface ErrorResponse extends Error {

@@ -1,0 +1,35 @@
+@@ -101,7 +101,7 @@
+         <AnimatedSection className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+           <div>
+             <div className="campus-kicker"><GameController size={18} weight="fill" /> 5 mini game</div>
+-            <h2 className="mt-4 text-balance text-[2.2rem] font-extrabold leading-tight text-slate-950 sm:text-[3rem]">
++            <h2 className="mt-4 text-balance text-[2.2rem] font-extrabold leading-tight text-blue-900 sm:text-[3rem]">
+               Chơi ngắn, có nhãn rõ, phản hồi ngay.
+             </h2>
+           </div>
+@@ -114,18 +114,18 @@
+         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+           {trafficGames.map((game, index) => (
+             <AnimatedSection key={game.slug} delay={index * 0.05}>
+-              <Link href={`/games/${game.slug}`} className="campus-card campus-card-hover block h-full p-5">
++              <Link href={`/games/${game.slug}`} className="campus-card campus-card-hover block h-full p-5 border-blue-100">
+                 <div className="mb-5 flex items-center justify-between gap-3">
+-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-950 text-white shadow-lg">
++                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 shadow-md">
+                     <GameIcon name={game.icon} size={30} />
+                   </span>
+-                  <span className="status-chip border-slate-200 bg-white text-slate-700">{game.difficulty}</span>
++                  <span className="status-chip border-blue-200 bg-blue-50/60 text-blue-700">{game.difficulty}</span>
+                 </div>
+-                <p className="text-sm font-extrabold uppercase tracking-[0.12em] text-slate-500">{game.topic}</p>
+-                <h3 className="mt-2 text-xl font-extrabold text-slate-950">{game.title}</h3>
++                <p className="text-sm font-extrabold uppercase tracking-[0.12em] text-slate-400">{game.topic}</p>
++                <h3 className="mt-2 text-xl font-extrabold text-blue-900">{game.title}</h3>
+                 <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-600">{game.description}</p>
+-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-slate-950">
+-                  <Star size={18} weight="fill" /> {game.badge}
++                <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-amber-600 bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200">
++                  <Star size={18} weight="fill" className="text-amber-500" /> {game.badge}
+                 </span>
+               </Link>
+             </AnimatedSection>

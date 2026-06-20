@@ -1,0 +1,59 @@
+@@ -108,20 +108,20 @@
+   }
+ 
+   .glass-panel {
+-    @apply rounded-[28px] border border-white/60 bg-white/70 shadow-2xl shadow-slate-900/10 backdrop-blur-2xl;
++    @apply rounded-[28px] border border-white bg-white/78 shadow-2xl shadow-blue-900/8 backdrop-blur-2xl;
+   }
+ 
+   .glass-panel-dark {
+-    @apply rounded-[28px] border border-white/15 bg-slate-950/70 text-white shadow-2xl shadow-slate-950/30 backdrop-blur-2xl;
++    @apply rounded-[28px] border border-blue-400/20 bg-blue-950/85 text-white shadow-2xl shadow-blue-950/30 backdrop-blur-2xl;
+   }
+ 
+   .campus-shell {
+-    @apply relative overflow-hidden bg-[#f7fbff];
++    @apply relative overflow-hidden bg-[#eef6ff];
+     background-image:
+-      radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.16), transparent 28rem),
+-      radial-gradient(circle at 88% 8%, rgba(15, 118, 110, 0.14), transparent 26rem),
+-      radial-gradient(circle at 50% 95%, rgba(217, 119, 6, 0.12), transparent 30rem),
+-      linear-gradient(180deg, #f8fbff 0%, #eef7ff 48%, #f8fafc 100%);
++      radial-gradient(circle at 12% 12%, rgba(56, 189, 248, 0.2), transparent 28rem),
++      radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.18), transparent 26rem),
++      radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.15), transparent 30rem),
++      linear-gradient(180deg, #f0f7ff 0%, #e0f2fe 48%, #f8fafc 100%);
+   }
+ 
+   .campus-orb {
+@@ -129,23 +129,23 @@
+   }
+ 
+   .campus-kicker {
+-    @apply inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/70 px-4 py-2 text-sm font-extrabold uppercase tracking-[0.16em] text-slate-700 shadow-sm backdrop-blur-xl;
++    @apply inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-extrabold uppercase tracking-[0.16em] text-blue-700 shadow-sm backdrop-blur-xl;
+   }
+ 
+   .campus-card {
+-    @apply rounded-[24px] border border-white/70 bg-white/80 p-5 shadow-xl shadow-slate-900/10 backdrop-blur-2xl transition-all duration-300;
++    @apply rounded-[24px] border border-white bg-white/90 p-5 shadow-xl shadow-blue-900/5 backdrop-blur-2xl transition-all duration-300;
+   }
+ 
+   .campus-card-hover {
+-    @apply hover:-translate-y-1 hover:border-white hover:bg-white/90 hover:shadow-2xl hover:shadow-slate-900/10;
++    @apply hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-2xl hover:shadow-blue-500/10;
+   }
+ 
+   .accessible-pattern {
+     background-image:
+-      linear-gradient(135deg, rgba(15, 23, 42, 0.055) 25%, transparent 25%),
+-      linear-gradient(225deg, rgba(15, 23, 42, 0.055) 25%, transparent 25%),
+-      linear-gradient(45deg, rgba(15, 23, 42, 0.035) 25%, transparent 25%),
+-      linear-gradient(315deg, rgba(15, 23, 42, 0.035) 25%, rgba(255, 255, 255, 0) 25%);
++      linear-gradient(135deg, rgba(14, 165, 233, 0.065) 25%, transparent 25%),
++      linear-gradient(225deg, rgba(14, 165, 233, 0.065) 25%, transparent 25%),
++      linear-gradient(45deg, rgba(14, 165, 233, 0.045) 25%, transparent 25%),
++      linear-gradient(315deg, rgba(14, 165, 233, 0.045) 25%, rgba(255, 255, 255, 0) 25%);
+     background-position: 12px 0, 12px 0, 0 0, 0 0;
+     background-size: 24px 24px;
+   }

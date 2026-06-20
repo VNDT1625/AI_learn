@@ -1,0 +1,415 @@
+@@ -1,293 +1,163 @@
+ "use client";
+ 
+-import Image from "next/image";
+ import Link from "next/link";
+ import { motion } from "motion/react";
+ import {
+   ArrowRight,
+   BookOpen,
+   ChartLineUp,
+-  Crown,
+   GameController,
++  GraduationCap,
+   Robot,
+   ShieldCheck,
+   Sparkle,
++  TrafficSign,
+   UsersThree,
+ } from "@phosphor-icons/react";
+ import { useModeStore } from "@/lib/mode-store";
+ 
++const learningPath = [
++  { icon: TrafficSign, title: "Quan sát", desc: "Nhận biết biển báo, vạch đường và tín hiệu bằng biểu tượng + chữ." },
++  { icon: GameController, title: "Thử thách", desc: "Chơi mini game ngắn theo tình huống đi học hằng ngày." },
++  { icon: ChartLineUp, title: "Sổ tiến độ", desc: "Lưu điểm, sao, huy hiệu để phụ huynh đồng hành cùng con." },
++];
++
+ const features = [
+-  {
+-    icon: GameController,
+-    title: "Học qua mini game",
+-    desc: "5 trò chơi tương tác giúp bé ghi nhớ luật giao thông tự nhiên.",
+-    accent: "#16a34a",
+-  },
+-  {
+-    icon: BookOpen,
+-    title: "Học luật bài bản",
+-    desc: "Bài học chia cấp cho bé và tra cứu chi tiết cho phụ huynh.",
+-    accent: "#0284c7",
+-  },
+-  {
+-    icon: ChartLineUp,
+-    title: "Theo dõi tiến độ",
+-    desc: "Phụ huynh nắm được kỹ năng con đã hoàn thành mỗi ngày.",
+-    accent: "#7c3aed",
+-  },
+-  {
+-    icon: Robot,
+-    title: "AI tư vấn tình huống",
+-    desc: "Trợ lý trả lời câu hỏi giao thông gần gũi cho bé.",
+-    accent: "#f59e0b",
+-  },
++  { icon: GameController, title: "Mini game tình huống", desc: "5 nhiệm vụ an toàn giao thông theo lộ trình đến trường." },
++  { icon: BookOpen, title: "Bài học dễ hiểu", desc: "Nội dung ngắn, có icon và nhãn rõ, không phụ thuộc vào màu sắc." },
++  { icon: Robot, title: "AI tư vấn an toàn", desc: "Trợ lý trả lời gần gũi, đúng chủ đề và phù hợp với trẻ nhỏ." },
++  { icon: ShieldCheck, title: "Thiết kế bao hàm", desc: "Tối ưu cho trẻ mù màu bằng chữ, hình dạng, pattern và tương phản." },
+ ];
+ 
+ export default function LandingPage() {
+   const setMode = useModeStore((s) => s.setMode);
+ 
+   return (
+-    <main className="overflow-hidden bg-slate-50">
+-      {/* HERO */}
+-      <section className="relative isolate overflow-hidden">
+-        <div
+-          className="absolute inset-0 -z-10"
+-          style={{
+-            background:
+-              "linear-gradient(135deg, #0ea5e9 0%, #22c55e 55%, #f59e0b 120%)",
+-          }}
+-        />
+-        <div className="absolute inset-0 -z-10 opacity-20 safe-grid" />
++    <main className="campus-shell">
++      <span className="campus-orb left-[-8rem] top-20 h-80 w-80 bg-blue-300/30" />
++      <span className="campus-orb right-[-10rem] top-16 h-96 w-96 bg-teal-300/25" />
++      <span className="campus-orb bottom-20 left-1/3 h-72 w-72 bg-amber-200/30" />
+ 
+-        <div className="section-shell grid gap-10 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
+-          <motion.div
+-            initial={{ opacity: 0, y: 26 }}
+-            animate={{ opacity: 1, y: 0 }}
+-            transition={{ duration: 0.6, ease: "easeOut" }}
+-            className="text-white"
+-          >
+-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-4 py-2 text-sm font-extrabold backdrop-blur">
+-              <Sparkle size={18} weight="fill" />
+-              Nền tảng giáo dục an toàn giao thông
+-            </div>
+-            <h1 className="text-balance font-baloo text-[2.8rem] font-extrabold leading-[1] drop-shadow-sm sm:text-[4rem] lg:text-[4.6rem]">
+-              Bé Vui Giao Thông
+-            </h1>
+-            <p className="mt-5 max-w-xl text-lg font-bold leading-relaxed text-white/95 sm:text-xl">
+-              Học luật giao thông qua trò chơi sinh động cho trẻ, kèm khu vực
+-              riêng để phụ huynh đồng hành và theo dõi tiến độ.
+-            </p>
++      <section className="section-shell relative grid min-h-[calc(100vh-76px)] gap-10 py-14 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:py-20">
++        <motion.div
++          initial={{ opacity: 0, y: 24 }}
++          animate={{ opacity: 1, y: 0 }}
++          transition={{ duration: 0.6 }}
++        >
++          <div className="campus-kicker">
++            <GraduationCap size={19} weight="fill" />
++            Trường học giao thông tương lai
++          </div>
++          <h1 className="mt-6 text-balance font-baloo text-[3.1rem] font-extrabold leading-[0.95] text-slate-950 sm:text-[4.8rem] lg:text-[5.4rem]">
++            Học an toàn giao thông như một chuyến phiêu lưu đến trường.
++          </h1>
++          <p className="mt-6 max-w-2xl text-lg font-bold leading-relaxed text-slate-650 sm:text-xl">
++            Mini game, AI tư vấn và sổ tiến độ giúp trẻ hình thành thói quen an toàn mỗi ngày — giao diện mặc định thân thiện với trẻ mù màu bằng icon, chữ, hình dạng và độ tương phản rõ.
++          </p>
+ 
+-            <div className="mt-8 flex flex-wrap gap-3">
+-              <Link
+-                href="/kids"
+-                id="hero-kids-cta"
+-                onClick={() => setMode("kids")}
+-                className="inline-flex min-h-button items-center gap-2 rounded-button bg-white px-7 py-4 font-extrabold text-primary-green shadow-xl transition hover:-translate-y-1"
+-              >
+-                <GameController size={22} weight="fill" />
+-                Bé vào học
+-              </Link>
+-              <Link
+-                href="/parent"
+-                id="hero-parent-cta"
+-                onClick={() => setMode("parent")}
+-                className="inline-flex min-h-button items-center gap-2 rounded-button border-2 border-white/70 bg-white/10 px-7 py-4 font-extrabold text-white backdrop-blur transition hover:bg-white/20"
+-              >
+-                <UsersThree size={22} weight="fill" />
+-                Dành cho phụ huynh
+-              </Link>
+-            </div>
++          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
++            <Link href="/kids" onClick={() => setMode("kids")} className="btn-primary">
++              <GameController size={22} weight="fill" />
++              Bé bắt đầu hành trình
++              <ArrowRight size={20} weight="bold" />
++            </Link>
++            <Link href="/parent" onClick={() => setMode("parent")} className="btn-secondary">
++              <UsersThree size={22} weight="fill" />
++              Phụ huynh xem tiến độ
++            </Link>
++          </div>
+ 
+-            <div className="mt-6 grid max-w-xl gap-3 sm:grid-cols-2">
+-              <div className="rounded-2xl border border-white/25 bg-white/15 p-4 text-sm font-bold text-white/95 backdrop-blur">
+-                ✨ Bé học thử ngay, không cần tài khoản.
+-              </div>
+-              <div className="rounded-2xl border border-white/25 bg-white/15 p-4 text-sm font-bold text-white/95 backdrop-blur">
+-                ⭐ Đăng nhập để lưu điểm, sao và huy hiệu.
+-              </div>
++          <div className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-2">
++            <div className="campus-card accessible-pattern">
++              <p className="font-extrabold text-slate-950">✨ Học thử ngay</p>
++              <p className="mt-1 text-sm font-semibold text-slate-600">Không cần tài khoản để xem tình huống và khám phá bản đồ.</p>
+             </div>
+-          </motion.div>
+-
+-          <motion.div
+-            initial={{ opacity: 0, scale: 0.92 }}
+-            animate={{ opacity: 1, scale: 1 }}
+-            transition={{ duration: 0.6, delay: 0.15 }}
+-            className="relative mx-auto w-full max-w-lg"
+-          >
+-            <div className="surface-card overflow-hidden p-2">
+-              <div className="relative aspect-[4/3] overflow-hidden rounded-card">
+-                <Image
+-                  src="/assets/landing-hero.png"
+-                  alt="Bé và phụ huynh cùng học an toàn giao thông"
+-                  fill
+-                  priority
+-                  sizes="(min-width: 1024px) 40vw, 90vw"
+-                  className="object-cover"
+-                />
+-              </div>
++            <div className="campus-card">
++              <p className="font-extrabold text-slate-950">⭐ Lưu khi đăng nhập</p>
++              <p className="mt-1 text-sm font-semibold text-slate-600">Điểm, sao, huy hiệu và tiến độ được lưu vào backend.</p>
+             </div>
+-          </motion.div>
+-        </div>
+-      </section>
++          </div>
++        </motion.div>
+ 
+-      {/* MODE SELECTION */}
+-      <section className="section-shell page-band">
+-        <div className="mb-10 text-center">
+-          <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-primary-green">
+-            Chọn chế độ
+-          </p>
+-          <h2 className="mt-3 text-h1 font-extrabold text-slate-950 sm:text-[2.4rem]">
+-            Bạn là ai hôm nay?
+-          </h2>
+-          <p className="mx-auto mt-3 max-w-2xl text-base font-semibold leading-relaxed text-slate-600">
+-            Bé có thể vào học thử ngay. Khi muốn lưu điểm, sao và huy hiệu,
+-            hãy đăng nhập để phụ huynh theo dõi được tiến độ thật của con.
+-          </p>
+-        </div>
+-
+-        <div className="grid gap-6 md:grid-cols-2">
+-          {/* Kids card */}
+-          <motion.div
+-            whileHover={{ y: -6 }}
+-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+-          >
+-            <Link
+-              href="/kids"
+-              id="mode-kids-card"
+-              onClick={() => setMode("kids")}
+-              className="group block h-full overflow-hidden rounded-[24px] border-2 border-primary-green/20 bg-gradient-to-br from-green-50 to-sky-50 p-8 shadow-lg transition hover:shadow-2xl"
+-            >
+-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-green text-white shadow-lg">
+-                <GameController size={34} weight="fill" />
++        <motion.div
++          initial={{ opacity: 0, rotateX: 10, rotateY: -10, y: 30 }}
++          animate={{ opacity: 1, rotateX: 0, rotateY: 0, y: 0 }}
++          transition={{ duration: 0.75, delay: 0.1 }}
++          className="relative mx-auto w-full max-w-xl [perspective:1200px]"
++        >
++          <div className="glass-panel relative overflow-hidden p-5 [transform:rotateY(-7deg)_rotateX(4deg)]">
++            <div className="absolute inset-0 safe-grid opacity-60" />
++            <div className="relative rounded-[24px] bg-slate-950 p-5 text-white shadow-2xl">
++              <div className="flex items-center justify-between">
++                <div>
++                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sky-200">Campus Map</p>
++                  <h2 className="mt-1 text-2xl font-extrabold">Đường đến trường an toàn</h2>
++                </div>
++                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-extrabold">Accessible</span>
+               </div>
+-              <h3 className="font-baloo text-2xl font-extrabold text-slate-950">
+-                👦 Bé vào học
+-              </h3>
+-              <p className="mt-3 text-base font-semibold leading-relaxed text-slate-600">
+-                Khám phá bản đồ mini game, chơi vui và nhận huy hiệu sau mỗi
+-                tình huống giao thông.
+-              </p>
+-              <ul className="mt-5 space-y-2 text-sm font-bold text-slate-700">
+-                <li>🎮 5 mini game tương tác</li>
+-                <li>👣 Học thử trước khi đăng nhập</li>
+-                <li>⭐ Lưu sao &amp; huy hiệu khi có tài khoản</li>
+-                <li>🤖 AI tư vấn thân thiện</li>
+-              </ul>
+-              <span className="mt-6 inline-flex items-center gap-2 font-extrabold text-primary-green">
+-                Bắt đầu chơi
+-                <ArrowRight size={20} weight="bold" className="transition group-hover:translate-x-1" />
+-              </span>
+-            </Link>
+-          </motion.div>
+-
+-          {/* Parent card */}
+-          <motion.div
+-            whileHover={{ y: -6 }}
+-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+-          >
+-            <Link
+-              href="/parent"
+-              id="mode-parent-card"
+-              onClick={() => setMode("parent")}
+-              className="group block h-full overflow-hidden rounded-[24px] border-2 border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 p-8 text-white shadow-lg transition hover:shadow-2xl"
+-            >
+-              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 text-sky-300 backdrop-blur">
+-                <UsersThree size={34} weight="fill" />
++              <div className="mt-6 h-3 rounded-full bg-white/15"><div className="road-line h-full rounded-full bg-white/10" /></div>
++              <div className="mt-6 grid gap-3">
++                {learningPath.map((item, index) => {
++                  const Icon = item.icon;
++                  return (
++                    <div key={item.title} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur">
++                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-slate-950"><Icon size={25} weight="fill" /></span>
++                      <div>
++                        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-300">Bước {index + 1}</p>
++                        <p className="font-extrabold">{item.title}</p>
++                        <p className="text-sm font-semibold text-slate-300">{item.desc}</p>
++                      </div>
++                    </div>
++                  );
++                })}
+               </div>
+-              <h3 className="font-baloo text-2xl font-extrabold">
+-                👨‍👩‍👧 Dành cho phụ huynh
+-              </h3>
+-              <p className="mt-3 text-base font-semibold leading-relaxed text-slate-300">
+-                Theo dõi tiến độ của con, tra cứu luật giao thông chi tiết và
+-                quản lý gói học tập.
+-              </p>
+-              <ul className="mt-5 space-y-2 text-sm font-bold text-slate-200">
+-                <li>📊 Báo cáo tiến độ thật sau khi đăng nhập</li>
+-                <li>📖 Tra cứu luật chi tiết</li>
+-                <li>👑 Gói Pro &amp; cửa hàng sách</li>
+-              </ul>
+-              <span className="mt-6 inline-flex items-center gap-2 font-extrabold text-sky-300">
+-                Vào khu phụ huynh
+-                <ArrowRight size={20} weight="bold" className="transition group-hover:translate-x-1" />
+-              </span>
+-            </Link>
+-          </motion.div>
+-        </div>
+-      </section>
+-
+-      {/* FEATURES */}
+-      <section className="page-band bg-white">
+-        <div className="section-shell">
+-          <div className="mb-10 text-center">
+-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-sky-600">
+-              Vì sao chọn chúng tôi
+-            </p>
+-            <h2 className="mt-3 text-h1 font-extrabold text-slate-950 sm:text-[2.4rem]">
+-              Học an toàn giao thông trọn vẹn
+-            </h2>
++            </div>
+           </div>
+-
+-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+-            {features.map((f) => {
+-              const Icon = f.icon;
+-              return (
+-                <div key={f.title} className="card card-hover h-full">
+-                  <div
+-                    className="mb-4 flex h-12 w-12 items-center justify-center rounded-card text-white"
+-                    style={{ backgroundColor: f.accent }}
+-                  >
+-                    <Icon size={26} weight="fill" />
+-                  </div>
+-                  <h3 className="text-lg font-extrabold text-slate-950">
+-                    {f.title}
+-                  </h3>
+-                  <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-600">
+-                    {f.desc}
+-                  </p>
+-                </div>
+-              );
+-            })}
++          <div className="absolute -right-4 bottom-10 hidden rounded-3xl border border-white/70 bg-white/80 p-4 shadow-2xl backdrop-blur-2xl sm:block">
++            <p className="text-sm font-extrabold text-slate-950">🏅 Huy hiệu mới</p>
++            <p className="text-xs font-bold text-slate-500">Qua đường an toàn</p>
+           </div>
+-        </div>
++        </motion.div>
+       </section>
+ 
+-      {/* PRO TEASER */}
+-      <section className="page-band">
+-        <div className="section-shell">
+-          <div className="overflow-hidden rounded-[24px] bg-gradient-to-br from-amber-400 via-orange-400 to-amber-500 p-8 shadow-xl sm:p-10">
+-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+-              <div className="max-w-2xl text-white">
+-                <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-sm font-extrabold backdrop-blur">
+-                  <Crown size={18} weight="fill" />
+-                  Nâng cấp trải nghiệm
+-                </div>
+-                <h2 className="font-baloo text-3xl font-extrabold drop-shadow-sm">
+-                  Mở khoá học luật chuyên sâu với gói Pro
+-                </h2>
+-                <p className="mt-3 text-base font-bold text-white/95">
+-                  Bài học nâng cao, chứng nhận hoàn thành, báo cáo chi tiết và
+-                  bộ sách giáo dục giao thông cho cả gia đình.
+-                </p>
+-              </div>
+-              <Link
+-                href="/pricing"
+-                id="hero-pricing-cta"
+-                className="inline-flex min-h-button shrink-0 items-center gap-2 rounded-button bg-white px-7 py-4 font-extrabold text-orange-600 shadow-lg transition hover:-translate-y-1"
+-              >
+-                Xem các gói
+-                <ArrowRight size={20} weight="bold" />
+-              </Link>
++      <section className="section-shell relative py-10 lg:py-16">
++        <div className="mb-8 text-center">
++          <div className="campus-kicker mx-auto"><Sparkle size={18} weight="fill" /> Chọn không gian học</div>
++          <h2 className="mt-4 text-balance text-[2.4rem] font-extrabold leading-tight text-slate-950 sm:text-[3.2rem]">Một nền tảng, hai trải nghiệm rõ ràng.</h2>
++        </div>
++        <div className="grid gap-5 md:grid-cols-2">
++          <Link href="/kids" onClick={() => setMode("kids")} className="campus-card campus-card-hover group relative overflow-hidden p-7">
++            <div className="absolute inset-0 accessible-pattern opacity-40" />
++            <div className="relative">
++              <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-slate-950 text-white shadow-xl"><GameController size={34} weight="fill" /></span>
++              <h3 className="mt-5 font-baloo text-3xl font-extrabold text-slate-950">👦 Bé vào học</h3>
++              <p className="mt-3 font-semibold leading-relaxed text-slate-600">Khám phá bản đồ nhiệm vụ, học tình huống bằng câu chuyện, chơi để nhận sao và huy hiệu.</p>
++              <div className="mt-5 flex flex-wrap gap-2 text-sm font-extrabold"><span className="status-chip border-blue-200 bg-blue-50 text-blue-800">Icon + chữ</span><span className="status-chip border-teal-200 bg-teal-50 text-teal-800">Không phụ thuộc màu</span></div>
++              <span className="mt-6 inline-flex items-center gap-2 font-extrabold text-slate-950">Bắt đầu chơi <ArrowRight className="transition group-hover:translate-x-1" size={20} weight="bold" /></span>
+             </div>
+-          </div>
++          </Link>
++          <Link href="/parent" onClick={() => setMode("parent")} className="campus-card campus-card-hover group overflow-hidden bg-slate-950/90 p-7 text-white">
++            <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-white text-slate-950 shadow-xl"><UsersThree size={34} weight="fill" /></span>
++            <h3 className="mt-5 font-baloo text-3xl font-extrabold">👨‍👩‍👧 Phụ huynh</h3>
++            <p className="mt-3 font-semibold leading-relaxed text-slate-300">Theo dõi tiến độ thật, xem kỹ năng đã hoàn thành và cùng con ôn luật giao thông.</p>
++            <div className="mt-5 flex flex-wrap gap-2 text-sm font-extrabold"><span className="status-chip border-white/20 bg-white/10 text-white">Dashboard</span><span className="status-chip border-white/20 bg-white/10 text-white">Báo cáo API</span></div>
++            <span className="mt-6 inline-flex items-center gap-2 font-extrabold text-sky-200">Vào khu phụ huynh <ArrowRight className="transition group-hover:translate-x-1" size={20} weight="bold" /></span>
++          </Link>
+         </div>
+       </section>
+ 
+-      {/* TRUST FOOTER NOTE */}
+-      <section className="section-shell pb-16">
+-        <div className="flex items-center justify-center gap-2 text-sm font-bold text-slate-500">
+-          <ShieldCheck size={18} weight="fill" className="text-primary-green" />
+-          Nội dung dựa trên quy tắc an toàn giao thông cho trẻ em tiểu học.
++      <section className="section-shell py-12 lg:py-20">
++        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
++          {features.map((feature) => {
++            const Icon = feature.icon;
++            return (
++              <div key={feature.title} className="campus-card campus-card-hover h-full">
++                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white"><Icon size={25} weight="fill" /></span>
++                <h3 className="text-lg font-extrabold text-slate-950">{feature.title}</h3>
++                <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-600">{feature.desc}</p>
++              </div>
++            );
++          })}
+         </div>
+       </section>
+     </main>

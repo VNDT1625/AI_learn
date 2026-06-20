@@ -1,0 +1,17 @@
+@@ -1,7 +1,9 @@
+-PORT=3001
+-NODE_ENV=development
+-FRONTEND_URL=http://localhost:3000
+-DATABASE_URL="file:./dev.db"
+-JWT_SECRET=dev-local-secret-change-me-please-1234567890
+-JWT_EXPIRES_IN=7d
+-BCRYPT_SALT_ROUNDS=10
++PORT=3001
++NODE_ENV=development
++FRONTEND_URL=http://localhost:3000
++DATABASE_URL="file:./dev.db"
++JWT_SECRET=dev-local-secret-change-me-please-1234567890
++JWT_EXPIRES_IN=7d
++BCRYPT_SALT_ROUNDS=10
++NINEROUTER_BASE_URL=http://localhost:20128/v1
++NINEROUTER_API_KEY=sk-78aebaf468897332-m67rnv-ccec2af8

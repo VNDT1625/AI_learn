@@ -1,0 +1,9 @@
+@@ -203,7 +203,7 @@
+                 quản lý gói học tập.
+               </p>
+               <ul className="mt-5 space-y-2 text-sm font-bold text-slate-200">
+-                <li>📊 Báo cáo tiến độ của con</li>
++                <li>📊 Báo cáo tiến độ thật sau khi đăng nhập</li>
+                 <li>📖 Tra cứu luật chi tiết</li>
+                 <li>👑 Gói Pro &amp; cửa hàng sách</li>
+               </ul>

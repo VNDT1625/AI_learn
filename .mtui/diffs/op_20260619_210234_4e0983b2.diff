@@ -1,0 +1,13 @@
+@@ -51,6 +51,12 @@
+   );
+ }
+ 
++function sourceLabel(source: GeneratedLocalGameScene["source"]) {
++  if (source === "gemini") return "Gemini đã phân tích ảnh địa điểm.";
++  if (source === "openrouter") return "OpenRouter/9router đã phân tích ảnh địa điểm.";
++  return "Đang dùng bài học fallback an toàn.";
++}
++
+ export function LocalGameScene({ scene, onReset }: { scene: GeneratedLocalGameScene; onReset?: () => void }) {
+   const locationLabel = useMemo(
+     () => scene.place.placeName || scene.place.address || "địa điểm bé chọn",

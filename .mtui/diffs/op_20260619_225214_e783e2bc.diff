@@ -1,0 +1,8 @@
+@@ -10,6 +10,7 @@
+ import gamesRoutes from './routes/games';
+ import progressRoutes from './routes/progress';
+ import localGamesRoutes from './routes/local-games';
++import trafficSignsRoutes from './routes/traffic-signs';
+ import adminRoutes from './routes/admin';
+ 
+ // Load environment variables
